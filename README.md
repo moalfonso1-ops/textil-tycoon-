@@ -1,86 +1,154 @@
+🏭 Textil Tycoon
 
-# 🏭 Textil Tycoon
+Juego de simulación empresarial tipo Tycoon, desarrollado en HTML, CSS y JavaScript, preparado para Android mediante Capacitor.
 
-Juego idle/tycoon de fábricas textiles, desarrollado en HTML, CSS y JavaScript y preparado para Android mediante Capacitor.
+Construye tu propio imperio industrial textil, administra fábricas, contrata empleados, mejora tu marca y aumenta tus ingresos.
 
-## Características
+🎮 Características actuales
 
-- Seis fábricas textiles.
+- 6 fábricas textiles diferentes.
 - Producción manual y automática.
-- Contratación de jefes.
-- Mejoras de marca y mercado.
-- Tienda de gemas de prueba.
-- Mejoras permanentes.
-- Sistema de prestigio.
-- Guardado automático local.
-- Ganancias mientras no estás jugando.
-- Maquetas industriales 2D animadas.
-- Efectos de sonido con opción de silenciarlos.
+- Contratación de jefes para automatizar fábricas.
+- Mejoras de velocidad de producción.
+- Sistema de marca y mercado.
+- Mejoras de ingresos permanentes.
+- Sistema de gemas y prestigio.
+- Ganancias automáticas mientras el jugador está desconectado.
+- Guardado automático de partidas en el dispositivo.
+- Maquetas industriales animadas.
+- Interfaz adaptable a teléfonos móviles.
+- Sistema de ajustes de sonido.
+- Control independiente del volumen de efectos.
+- Música ambiental de fondo en formato MP3.
+- Control para activar y desactivar la música.
+- Configuración de volumen de música.
+- Preparado para futuras funciones de sincronización con Google y Firebase.
 
-## Estructura
+🎵 Música y sonido
 
-```text
-.
+La música ambiental del juego se encuentra en:
+
+"www/textil_tycoon_ambient_loop.mp3"
+
+El juego utiliza reproducción local mediante HTML Audio.
+
+La música puede activarse, desactivarse y regularse desde el menú Ajustes.
+
+Los efectos de sonido se generan localmente mediante Web Audio API.
+
+📁 Estructura del proyecto
+
+textil-tycoon/
+│
 ├── .github/
 │   └── workflows/
 │       └── apk.yml
+│
+├── www/
+│   ├── index.html
+│   └── textil_tycoon_ambient_loop.mp3
+│
 ├── capacitor.config.json
 ├── package.json
-└── www/
-    └── index.html
-```
+├── .gitignore
+└── README.md
 
-El archivo principal del juego es `www/index.html`.
+⚙️ Tecnologías
 
-## Crear APK desde GitHub
+- HTML5
+- CSS3
+- JavaScript
+- Canvas API
+- Web Audio API
+- LocalStorage
+- Capacitor 7
+- Android
 
-1. Abre el repositorio.
-2. Entra en Actions.
-3. Selecciona Construir APK.
-4. Pulsa Run workflow.
-5. Espera a que termine la compilación.
-6. Abre la ejecución completada.
-7. Descarga el artefacto textil-tycoon-apk.
-8. Extrae el ZIP.
-9. Instala app-debug.apk en tu Android.
+📱 Aplicación Android
 
-También se inicia una compilación automáticamente al subir cambios a main.
+Identificador de aplicación:
 
-## Compilar localmente
+"com.textiltycoon.game"
 
-Requisitos: Node.js 20 o superior, Java JDK 21 y Android SDK.
+Nombre de aplicación:
 
-```bash
+"Textil Tycoon"
+
+Directorio web:
+
+"www"
+
+🛠️ Generar APK desde GitHub
+
+El proyecto dispone de un flujo de compilación automática mediante GitHub Actions.
+
+Compilación automática
+
+Al subir cambios a la rama "main", GitHub Actions inicia una nueva compilación.
+
+Compilación manual
+
+1. Entrar al repositorio.
+2. Abrir la pestaña Actions.
+3. Seleccionar Construir APK.
+4. Pulsar Run workflow.
+5. Esperar a que termine la compilación.
+6. Abrir la ejecución completada.
+7. Descargar el artefacto "textil-tycoon-apk".
+8. Extraer el archivo ZIP.
+9. Instalar "app-debug.apk" en Android.
+
+💻 Compilación local
+
+Requisitos:
+
+- Node.js 20 o superior.
+- Java JDK 21.
+- Android SDK.
+
+Comandos:
+
 npm install
 npx cap add android
 npx cap sync android
 cd android
 ./gradlew assembleDebug
-```
 
-El APK se genera en:
+Ubicación del APK:
 
-```text
 android/app/build/outputs/apk/debug/app-debug.apk
-```
 
-## Actualizar el juego
+☁️ Funciones futuras
 
-1. Edita www/index.html.
-2. Guarda los cambios en main.
-3. GitHub Actions iniciará la compilación.
-4. Descarga el nuevo APK cuando finalice.
+Las siguientes funciones todavía requieren implementación:
 
-## Importante
+- Inicio de sesión con Google.
+- Integración con Firebase Authentication.
+- Sincronización de partidas en la nube.
+- Recuperación de partidas entre dispositivos.
+- Compras integradas mediante Google Play.
+- Sistema real de anuncios.
+- Eliminación de anuncios mediante compras.
 
-Este proyecto genera un APK debug para pruebas.
+La tienda de gemas actual es demostrativa y no realiza transacciones reales.
 
-La tienda de gemas es demostrativa. Todavía no hay compras reales de Google Play ni anuncios integrados.
+🔄 Actualización del juego
 
-Para monetizar el juego habrá que integrar facturación de Google Play y un SDK publicitario.
+Para actualizar el proyecto:
 
-La música de fondo no está incluida en esta versión; los efectos de sonido son locales.
+1. Editar "www/index.html" o los recursos correspondientes.
+2. Mantener los archivos multimedia dentro de "www".
+3. Guardar los cambios en la rama "main".
+4. Esperar la compilación de GitHub Actions.
+5. Descargar e instalar el nuevo APK.
 
-## Identificador Android
+📌 Estado del proyecto
 
-com.textiltycoon.game
+Textil Tycoon se encuentra en desarrollo activo.
+
+Esta versión incorpora música ambiental local, ajustes de audio, producción industrial, mejoras, prestigio y guardado automático.
+
+---
+
+Textil Tycoon
+Construye tu imperio. Domina la industria textil. 🏭
