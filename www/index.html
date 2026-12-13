@@ -1,215 +1,564 @@
 
-<b
-.top b{font-size:17px}
-.rev,.ms{display:block}
-.bar{display:block;height:14px;margin:6px 0 4px;border-radius:7px;background:var(--ln);overflow:hidden}
-.bar i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:repeating-linear-gradient(45deg,var(--lc) 0 8px,rgba(255,255,255,.3) 8px 16px)}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;padding:6px 8px;border:0;border-radius:10px;background:var(--ac);color:var(--ai);font-weight:700;line-height:1.2;text-align:center}
-.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ac)}
-.btn.done,.btn.done:disabled{background:var(--ok);color:var(--ai);border-color:var(--ok);opacity:1}
-.btn:disabled{opacity:.4;cursor:default}
-.up{flex-direction:row;justify-content:space-between;gap:10px;text-align:left}
-.up .bt{display:flex;flex-direction:column;align-items:flex-start}
-.up .bs{font-size:13px;font-weight:400}
-#reset{width:100%;margin-top:22px;border-color:var(--ln);color:var(--mu)}
-#tw{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 14px);pointer-events:none;z-index:12}
-#toast{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s}
-#toast.on{opacity:1}
-:root{--tw:rgba(0,0,0,.035)}
-@media(prefers-color-scheme:dark){:root:not([data-theme='light']){--tw:rgba(255,255,255,.04)}}
-:root[data-theme='dark']{--tw:rgba(255,255,255,.04)}
-body{background-image:repeating-linear-gradient(45deg,var(--tw) 0 2px,transparent 2px 5px)}
-body::before{background:#1d2858}
-header{max-width:560px;margin:0 auto;padding:0 0 8px}
-header .row{padding:8px 12px 0}
-#cv{display:block;width:100%;aspect-ratio:12/5;background:#1d2858}
-#r2{position:absolute;left:12px;top:8px;flex-direction:column;align-items:flex-start;gap:0;padding:0;pointer-events:none}
-#r2 #money{margin:0;color:#ffd45e;text-shadow:0 2px 0 rgba(0,0,0,.4)}
-#r2 #inc{color:#9df0c4;text-shadow:0 1px 0 rgba(0,0,0,.5)}
-#money::before{content:'';display:inline-block;width:.62em;height:.62em;margin-right:.28em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#e0a21b);box-shadow:inset 0 0 0 2px #a8700c}
-.ic{display:block;width:46px;height:46px}
-.btn{box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn.alt:not(.done){box-shadow:none}
-.btn:active:not(:disabled){transform:translateY(1px)}
-.card{box-shadow:0 2px 0 var(--ln)}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#172b3c">
+<title>Textil Tycoon</title>
+<style>
+:root{--bg:#101c28;--panel:#1b2c3b;--panel2:#24394a;--gold:#f5bd4f;--text:#f2f5f7;--muted:#a9bac8;--green:#65d69a;--blue:#55b9ed}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#142536,#0d1721);color:var(--text);font-family:Arial,sans-serif}
+header{padding:16px;text-align:center;background:#172b3c;border-bottom:2px solid #385269;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;color:var(--gold);text-shadow:0 2px 4px #000}
+.subtitle{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+main{max-width:850px;margin:auto;padding:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--panel);border:1px solid #385064;border-radius:12px;padding:11px 5px;text-align:center}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.stat strong{font-size:17px;color:var(--gold)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0}
+.tab{flex:1;min-width:85px;border:1px solid #496174;background:var(--panel);color:white;border-radius:9px;padding:11px 6px;font-weight:bold}
+.tab.active{background:#b77a29;border-color:var(--gold);color:#171d22}
+.page{display:none}
+.page.active{display:block}
+.card{background:var(--panel);border:1px solid #354e61;border-radius:13px;padding:13px;margin-bottom:12px}
+.card h3{margin:0 0 8px;color:var(--gold);font-size:16px}
+.muted{color:var(--muted);font-size:12px}
+.factory{overflow:hidden}
+.factory-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.factory-name{font-weight:bold;font-size:15px}
+.level{color:var(--gold);font-size:12px}
+.scene{height:155px;background:linear-gradient(#a9c5cf 0%,#d5d6c2 64%,#687c69 65%,#435b4c 100%);border-radius:9px;margin:10px 0;overflow:hidden;position:relative}
+.scene canvas{width:100%;height:100%;display:block}
+.factory-info{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin:5px 0 10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+button{cursor:pointer;font-weight:bold;border:0;border-radius:9px;padding:11px 8px;color:#15212a;background:var(--gold)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.secondary{background:#36556b;color:white}
+button.green{background:var(--green);color:#10251a}
+button.blue{background:var(--blue);color:#10202a}
+button.dark{background:#3a4c5a;color:white}
+.buy-mode{display:flex;gap:6px;margin:8px 0}
+.buy-mode button{flex:1;padding:8px}
+.upgrade{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.upgrade button{min-width:100px}
+.big-button{width:100%;margin-top:8px}
+hr{border:0;border-top:1px solid #3a5061;margin:12px 0}
+.progress{height:8px;background:#0d1821;border-radius:8px;overflow:hidden;margin:7px 0}
+.progress span{height:100%;display:block;background:var(--green);width:0}
+footer{text-align:center;color:#8094a4;font-size:11px;padding:20px}
+.notice{font-size:12px;color:#c3d2dc;line-height:1.5}
+.gem{color:#67d8ed}
 </style>
 </head>
 <body>
 <header>
-<canvas id='cv' role='img' aria-label='Vista de la fábrica textil'></canvas>
-<div class="row"><h1>Textil Tycoon</h1><div class="modes" id="modes" role="group" aria-label="Cantidad a comprar"><small>Comprar</small></div></div>
-<div class="row" id="r2"><div id="money">$4</div><div id="inc"></div></div>
+  <div class="logo">🏭 TEXTIL TYCOON</div>
+  <div class="subtitle">CONSTRUYE TU IMPERIO TEXTIL</div>
 </header>
+
 <main>
-<p class="tip">Toca una fábrica para producir. Un jefe de taller la automatiza.</p>
-<div id="list"></div>
-<h2>Marca y mercado</h2>
-<div id="ups"></div>
-<button id="reset" class="btn alt">Reiniciar partida</button>
+  <section class="stats">
+    <div class="stat"><small>💰 DINERO</small><strong id="money">$0</strong></div>
+    <div class="stat"><small>💎 GEMAS</small><strong id="gems">0</strong></div>
+    <div class="stat"><small>📈 INGRESOS/SEG</small><strong id="income">$0</strong></div>
+  </section>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><b>Tu imperio industrial</b><div class="muted" id="empireText">Comienza a producir.</div></div>
+      <button class="green" onclick="collectClick()">+ PRODUCIR</button>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" onclick="showTab('factories',this)">🏭 Fábricas</button>
+    <button class="tab" onclick="showTab('market',this)">📊 Mercado</button>
+    <button class="tab" onclick="showTab('shop',this)">💎 Tienda</button>
+    <button class="tab" onclick="showTab('prestige',this)">⭐ Prestigio</button>
+  </nav>
+
+  <section id="factories" class="page active">
+    <div class="card">
+      <b>Producción industrial</b>
+      <div class="muted">Compra fábricas, mejora sus instalaciones y automatiza la producción.</div>
+      <div class="buy-mode">
+        <button class="secondary" id="mode1" onclick="setMode(1)">×1</button>
+        <button class="secondary" id="mode10" onclick="setMode(10)">×10</button>
+        <button class="secondary" id="modeMax" onclick="setMode('max')">MÁX.</button>
+      </div>
+    </div>
+    <div id="factoryList"></div>
+  </section>
+
+  <section id="market" class="page">
+    <div class="card">
+      <h3>📊 Mercado textil</h3>
+      <p class="muted">Invierte en mejoras para aumentar los ingresos de todas tus fábricas.</p>
+      <div id="marketList"></div>
+    </div>
+  </section>
+
+  <section id="shop" class="page">
+    <div class="card">
+      <h3>💎 Tienda de recursos</h3>
+      <p class="muted">Usa gemas para desbloquear ventajas permanentes.</p>
+      <div id="shopList"></div>
+      <hr>
+      <p class="notice">Las gemas se consiguen jugando y mediante prestigio. Las compras con dinero real y la eliminación de anuncios todavía necesitan integrar Google Play Billing y un servicio de anuncios.</p>
+    </div>
+  </section>
+
+  <section id="prestige" class="page">
+    <div class="card">
+      <h3>⭐ Prestigio industrial</h3>
+      <p>Reinicia tu imperio para conseguir gemas y ventajas permanentes.</p>
+      <div class="stat" style="margin:12px 0">
+        <small>GEMAS QUE RECIBIRÁS</small>
+        <strong class="gem" id="prestigeReward">0</strong>
+      </div>
+      <p class="muted" id="prestigeInfo">Necesitas producir más para desbloquear prestigio.</p>
+      <button class="big-button" onclick="prestige()">⭐ RENACER CON PRESTIGIO</button>
+      <hr>
+      <h3>Ventajas permanentes</h3>
+      <div id="permanentInfo"></div>
+    </div>
+  </section>
 </main>
-<div id="tw"><div id="toast" role="status"></div></div>
+
+<footer>TEXTIL TYCOON · Tu imperio, tus reglas.</footer>
+
 <script>
-(()=>{
-const L=[
-{n:'Hilandería',e:'🧶',c:4,r:1,t:1,k:1.07,m:200,col:'#d9a21b'},
-{n:'Telar de algodón',e:'🧵',c:60,r:60,t:3,k:1.15,m:3e3,col:'#c0473f'},
-{n:'Taller de camisetas',e:'👕',c:720,r:540,t:6,k:1.14,m:3e4,col:'#1f9a8a'},
-{n:'Fábrica de mezclilla',e:'👖',c:8640,r:4320,t:12,k:1.13,m:3e5,col:'#5b74e8'},
-{n:'Tejidos de lana',e:'🧣',c:103680,r:51840,t:24,k:1.12,m:3e6,col:'#b0488a'},
-{n:'Alta costura de seda',e:'👗',c:1244160,r:622080,t:96,k:1.11,m:3e7,col:'#8a5cd0'}];
-const G=[['Campaña en redes','📣',5e3,2],['Tienda propia','🏬',5e5,3],['Marca de moda','🏷️',5e7,5],['Exportación global','🚢',5e9,10]];
-const H=[25,50,100,200,300,400],KEY='textil-tycoon-v1',SF=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc'];
-const def=()=>({m:4,o:L.map(()=>0),g:L.map(()=>false),p:L.map(()=>0),run:L.map(()=>false),u:G.map(()=>false),ts:0});
-let S;
-try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&['o','g','p','run'].every(k=>j[k]&&j[k].length===L.length)&&j.u&&j.u.length===G.length)S=j}catch(e){}
-S=S||def();
-const save=()=>{try{S.ts=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const f=n=>{if(n<1000)return n<10?String(+n.toFixed(2)):String(Math.floor(n));const e=Math.min(Math.floor(Math.log10(n)/3),SF.length-1);return(n/Math.pow(1000,e)).toFixed(2)+SF[e]};
-const ft=t=>(t<10?+t.toFixed(2):Math.round(t))+'s';
-const $=s=>document.querySelector(s),mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e};
-const set=(e,t)=>{if(e.textContent!==t)e.textContent=t};
-const gm=()=>G.reduce((a,g,j)=>S.u[j]?a*g[3]:a,1);
-const spd=i=>Math.pow(2,H.filter(h=>S.o[i]>=h).length);
-const te=i=>L[i].t/spd(i);
-const rev=i=>L[i].r*S.o[i]*gm();
-const cost=(i,n)=>{const l=L[i];return l.c*Math.pow(l.k,S.o[i])*(Math.pow(l.k,n)-1)/(l.k-1)};
-let mode=1;
-const qty=i=>{if(mode!=='max')return mode;const l=L[i],b=l.c*Math.pow(l.k,S.o[i]);return Math.max(1,Math.min(1000,Math.floor(Math.log(1+S.m*(l.k-1)/b)/Math.log(l.k)+1e-9)))};
-function advance(dt){
-for(let i=0;i<L.length;i++){
-if(!S.o[i]||!(S.g[i]||S.run[i]))continue;
-S.p[i]+=dt/te(i);
-if(S.p[i]>=1){
-const c=S.g[i]?Math.floor(S.p[i]):1;
-S.m+=rev(i)*c;Q[i]=Math.min(Q[i]+c,4);
-if(S.g[i])S.p[i]-=c;else{S.p[i]=0;S.run[i]=false}
+"use strict";
+
+const SAVE_KEY="textil-tycoon-v1";
+
+const definitions=[
+ {name:"Hilandería",icon:"🧵",cost:15,base:1,color:"#b66d43",type:0,desc:"Convierte fibras en hilo."},
+ {name:"Telar de algodón",icon:"🧶",cost:120,base:6,color:"#d0b58a",type:1,desc:"Produce rollos de algodón."},
+ {name:"Taller de camisetas",icon:"👕",cost:1100,base:32,color:"#4c91b9",type:2,desc:"Confecciona prendas."},
+ {name:"Fábrica de mezclilla",icon:"👖",cost:12000,base:180,color:"#426b9d",type:3,desc:"Fabrica tela vaquera."},
+ {name:"Tejidos de lana",icon:"🐑",cost:130000,base:1050,color:"#a87953",type:4,desc:"Elabora tejidos de lana."},
+ {name:"Alta costura de seda",icon:"✨",cost:1500000,base:6500,color:"#a65c91",type:5,desc:"Diseña productos exclusivos."}
+];
+
+const marketDefs=[
+ {name:"Publicidad textil",desc:"+25% de ingresos por nivel.",cost:100,mult:0.25},
+ {name:"Investigación industrial",desc:"+50% de ingresos por nivel.",cost:500,mult:0.5},
+ {name:"Logística avanzada",desc:"+100% de ingresos por nivel.",cost:2500,mult:1}
+];
+
+const permanentDefs=[
+ {name:"Producción mejorada",desc:"+25% de ingresos permanentes.",cost:5,key:"production"},
+ {name:"Descuento industrial",desc:"Las fábricas cuestan 10% menos por nivel.",cost:8,key:"discount"},
+ {name:"Capital inicial",desc:"Comienzas cada partida con más dinero.",cost:10,key:"capital"},
+ {name:"Maestros industriales",desc:"+50% de ingresos permanentes.",cost:15,key:"master"}
+];
+
+function freshState(){
+ return {
+  money:0,gems:0,life:0,prestiges:0,
+  factories:definitions.map(()=>({count:0,level:1,manager:false})),
+  market:[0,0,0],
+  permanent:{production:0,discount:0,capital:0,master:0},
+  last:Date.now()
+ };
 }
+
+let S=freshState();
+let buyMode=1;
+
+function loadGame(){
+ try{
+  const raw=localStorage.getItem(SAVE_KEY);
+  if(!raw)return;
+  const old=JSON.parse(raw);
+  if(!old||typeof old!=="object")return;
+  S.money=Math.max(0,Number(old.money)||0);
+  S.gems=Math.max(0,Number(old.gems)||0);
+  S.life=Math.max(0,Number(old.life)||0);
+  S.prestiges=Math.max(0,Number(old.prestiges)||0);
+
+  if(Array.isArray(old.factories)){
+   S.factories=definitions.map((_,i)=>{
+    const f=old.factories[i]||{};
+    return {
+     count:Math.max(0,Number(f.count)||0),
+     level:Math.max(1,Number(f.level)||1),
+     manager:!!f.manager
+    };
+   });
+  }
+  if(Array.isArray(old.market)){
+   S.market=marketDefs.map((_,i)=>Math.max(0,Number(old.market[i])||0));
+  }
+  if(old.permanent&&typeof old.permanent==="object"){
+   for(const k of Object.keys(S.permanent)){
+    S.permanent[k]=Math.max(0,Number(old.permanent[k])||0);
+   }
+  }
+  const elapsed=Math.min(8*60*60*1000,Math.max(0,Date.now()-(Number(old.last)||Date.now())));
+  const offline=incomePerSecond()*elapsed/1000;
+  S.money+=offline;
+  S.life+=offline;
+ }catch(e){console.log("No se pudo cargar la partida",e);}
 }
+
+function saveGame(){
+ S.last=Date.now();
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}
 }
-const SH={2:[-5,-18,-10,-15,-8,-10,-6,-11,-6,0,6,0,6,-11,8,-10,10,-15,5,-18,0,-14],3:[-6,-18,6,-18,6,0,1,0,0,-9,-1,0,-6,0],5:[-3,-18,3,-18,4,-11,9,0,-9,0,-4,-11]};
-function item(c,k,x,y,s,col){
-c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=col;c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1;
-if(k==0){c.beginPath();c.arc(0,-8,8,0,7);c.fill();c.stroke();c.beginPath();c.arc(0,-8,5,.4,2.4);c.moveTo(-7,-5);c.quadraticCurveTo(0,-1,7,-10);c.stroke()}
-else if(k==1){c.fillRect(-9,-12,16,12);c.strokeRect(-9,-12,16,12);c.fillStyle='rgba(255,255,255,.4)';c.beginPath();c.ellipse(7,-6,3,6,0,0,7);c.fill();c.stroke()}
-else if(k==4){c.fillRect(-4,-18,8,15);c.strokeRect(-4,-18,8,15);c.fillStyle='rgba(255,255,255,.4)';c.fillRect(-4,-13,8,2);c.fillRect(-4,-8,8,2);for(let j=-3;j<4;j+=2)c.fillRect(j-.5,-3,1,4)}
-else{const p=SH[k];c.beginPath();for(let j=0;j<p.length;j+=2)c[j?'lineTo':'moveTo'](p[j],p[j+1]);c.closePath();c.fill();c.stroke();if(k==3){c.beginPath();c.moveTo(-5,-15);c.lineTo(5,-15);c.stroke()}}
-c.restore()}
-function icon(v,i){const c=v.getContext('2d');c.fillStyle=L[i].col+'3a';c.beginPath();c.arc(46,46,44,0,7);c.fill();item(c,i,46,72,3.5,L[i].col)}
-const IT=[],PA=[],Q=L.map(()=>0),CD=L.map(()=>0),CH=[150,230],cv=$('#cv'),cx=cv.getContext('2d');
-let sc=1,tm=0,sm=0;
-function fit(){const w=cv.clientWidth||360,d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(w*d*150/360);sc=w*d/360}
-addEventListener('resize',fit);fit();
-function scene(dt){
-dt=Math.min(dt,0.1);tm+=dt;cx.setTransform(sc,0,0,sc,0,0);
-let g=cx.createLinearGradient(0,0,0,116),R=0;
-g.addColorStop(0,'#1d2858');g.addColorStop(0.6,'#4b4a98');g.addColorStop(1,'#e8896b');
-cx.fillStyle=g;cx.fillRect(0,0,360,150);
-cx.fillStyle='rgba(255,255,255,.7)';for(let k=0;k<16;k++)cx.fillRect(k*97%340+8,k*53%46+4,1.2,1.2);
-cx.fillStyle='#ffe9b0';cx.beginPath();cx.arc(338,30,9,0,7);cx.fill();
-CH.forEach(x=>{cx.fillStyle='#3b3f78';cx.fillRect(x-5,26,10,40);cx.fillStyle='#e8896b';cx.fillRect(x-5,26,10,3)});
-L.forEach((l,i)=>{
-const x=20+40*i,o=S.o[i],r=o&&(S.g[i]||S.run[i]);
-if(r)R++;
-cx.fillStyle='#2b3060';cx.fillRect(x,66,40,50);
-cx.fillStyle='#464c8c';cx.beginPath();cx.moveTo(x,66);cx.lineTo(x,48);cx.lineTo(x+40,66);cx.fill();
-cx.fillStyle=o?l.col:'#161a36';
-cx.globalAlpha=o?0.8+(r?0.15*Math.sin(tm*8+i*2):0):1;
-cx.fillRect(x+6,76,28,26);cx.globalAlpha=1;
-if(o){item(cx,i,x+20,99+(r?Math.sin(tm*7+i*1.7)*2:0),0.85,'#fdfaf2');cx.fillStyle='rgba(0,0,0,.35)';cx.fillRect(x+6,106,28,2.5);cx.fillStyle='#fff';cx.fillRect(x+6,106,28*Math.min(1,Math.max(0,S.p[i])),2.5)}
-cx.strokeStyle='rgba(0,0,0,.35)';cx.strokeRect(x+0.5,66.5,39,49);
-CD[i]-=dt;if(Q[i]>0&&CD[i]<=0&&IT.length<40){IT.push({k:i,x:40+40*i,a:0});Q[i]--;CD[i]=0.35}
-});
-cx.fillStyle='#14172e';cx.fillRect(0,116,360,34);
-cx.fillStyle='#2f3358';cx.fillRect(0,122,300,8);
-cx.fillStyle='#575d92';for(let k=-1;k<31;k++)cx.fillRect(k*10+tm*44%10,123,2,6);
-for(let k=IT.length-1;k>=0;k--){const t=IT[k];t.x+=44*dt;t.a+=dt;if(t.x>=298){IT.splice(k,1);PA.push({c:1,x:324,y:98,vy:-26,life:1})}else item(cx,t.k,t.x,122,0.8*Math.min(1,t.a/0.25),L[t.k].col)}
-cx.fillStyle='#5b3b6e';cx.fillRect(296,72,56,44);
-for(let k=0;k<7;k++){cx.fillStyle=k%2?'#fdf3e0':'#e8896b';cx.fillRect(296+k*8,76,8,9)}
-cx.fillStyle='#ffe9b0';cx.fillRect(302,92,20,14);cx.fillStyle='#2a1838';cx.fillRect(330,96,14,20);
-cx.fillStyle='#fdf3e0';cx.fillRect(302,60,44,11);
-cx.fillStyle='#3a2450';cx.font='700 8px system-ui,sans-serif';cx.textAlign='center';cx.fillText('Moda',324,69);
-const nu=S.u.filter(Boolean).length;
-if(nu){cx.strokeStyle='#fdf3e0';cx.beginPath();cx.moveTo(264,50);cx.lineTo(352,50);cx.stroke();for(let k=0;k<nu*4;k++){cx.fillStyle=L[k%6].col;cx.beginPath();cx.moveTo(266+k*5.2,50);cx.lineTo(271+k*5.2,50);cx.lineTo(268.5+k*5.2,56);cx.fill()}}
-sm+=dt*Math.min(R,3);
-while(sm>0.5){sm-=0.5;if(PA.length<80)CH.forEach(x=>PA.push({c:0,x:x+(Math.random()-0.5)*4,y:24,vy:-14-Math.random()*6,life:2.2,r:3}))}
-cx.fillStyle='#14172e';cx.font='700 6px system-ui,sans-serif';
-for(let k=PA.length-1;k>=0;k--){const p=PA[k];p.life-=dt;p.y+=p.vy*dt;
-if(p.c){cx.globalAlpha=Math.max(0,p.life);cx.fillStyle='#ffd45e';cx.strokeStyle='#a8700c';cx.beginPath();cx.arc(p.x,p.y,4,0,7);cx.fill();cx.stroke();cx.fillStyle='#8a5a00';cx.fillText('$',p.x,p.y+2.2)}
-else{p.x+=4*dt;p.r+=3*dt;cx.globalAlpha=Math.max(0,p.life/2.2)*0.5;cx.fillStyle='#e9e9ff';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
-cx.globalAlpha=1;if(p.life<=0)PA.splice(k,1)}
-g=cx.createLinearGradient(0,0,0,48);g.addColorStop(0,'rgba(8,10,30,.6)');g.addColorStop(1,'rgba(8,10,30,0)');cx.fillStyle=g;cx.fillRect(0,0,360,48);
+
+function fmt(n){
+ n=Number(n)||0;
+ if(n<1000)return Math.floor(n).toLocaleString("es-AR");
+ const units=["K","M","B","T","Qa","Qi"];
+ let i=-1;
+ while(n>=1000&&i<units.length-1){n/=1000;i++;}
+ return n.toFixed(n>=100?0:n>=10?1:2)+units[i];
 }
-const list=$('#list'),ups=$('#ups'),modes=$('#modes'),mEl=$('#money'),iEl=$('#inc'),tt=$('#toast');
-let th;
-const toast=t=>{tt.textContent=t;tt.classList.add('on');clearTimeout(th);th=setTimeout(()=>tt.classList.remove('on'),4500)};
-const away=dt=>{const b=S.m;advance(Math.min(dt,28800));if(S.m>b)toast('Mientras no estabas ganaste $'+f(S.m-b))};
-const cards=L.map((l,i)=>{
-const r=mk('section','card','<button class="make"><span class="em">'+l.e+'</span><span class="info"><span class="top"><b>'+l.n+'</b><small class="own"></small></span><span class="bar"><i></i></span><small class="rev"></small><small class="ms"></small></span></button><div class="acts"><button class="btn buy"><span class="bl"></span><span class="bc"></span></button><button class="btn alt mgr"><span class="bl"></span><span class="bc"></span></button></div>');
-r.style.setProperty('--lc',l.col);
-list.append(r);
-const q=s=>r.querySelector(s);
-const em=q('.em');em.textContent='';const ic=mk('canvas','ic');ic.width=92;ic.height=92;em.append(ic);icon(ic,i);
-const c={r,own:q('.own'),rev:q('.rev'),ms:q('.ms'),bar:q('i'),buy:q('.buy'),mgr:q('.mgr'),bl1:q('.buy .bl'),bc1:q('.buy .bc'),bl2:q('.mgr .bl'),bc2:q('.mgr .bc')};
-q('.make').onclick=()=>{if(S.o[i]&&!S.run[i])S.run[i]=true};
-c.buy.onclick=()=>{const n=qty(i),k=cost(i,n);if(S.m>=k){S.m-=k;S.o[i]+=n}};
-c.mgr.onclick=()=>{if(S.o[i]&&!S.g[i]&&S.m>=l.m){S.m-=l.m;S.g[i]=true}};
-return c;
-});
-const mb=[[1,'×1'],[10,'×10'],['max','Máx']].map(([v,t])=>{const b=mk('button','',t);b.onclick=()=>{mode=v};modes.append(b);return[v,b]});
-const ub=G.map((g,j)=>{
-const b=mk('button','btn alt up','<span class="bt"><span class="bl"></span><span class="bs"></span></span><span class="bc"></span>');
-b.onclick=()=>{if(!S.u[j]&&S.m>=g[2]){S.m-=g[2];S.u[j]=true}};
-ups.append(b);
-return{b,l:b.querySelector('.bl'),s:b.querySelector('.bs'),c:b.querySelector('.bc')};
-});
-const rs=$('#reset');let rt=0;
-rs.onclick=()=>{
-if(!rt){rs.textContent='¿Seguro? Toca de nuevo';rt=setTimeout(()=>{rt=0;rs.textContent='Reiniciar partida'},4000)}
-else{clearTimeout(rt);rt=0;rs.textContent='Reiniciar partida';S=def();save()}
-};
-function draw(){
-let inc=0;
-L.forEach((l,i)=>{
-const c=cards[i],o=S.o[i],n=qty(i),k=cost(i,n),nx=H.find(h=>h>o);
-c.r.hidden=i>0&&!S.o[i-1];
-set(c.own,o?'×'+o:'Sin abrir');
-set(c.rev,'Gana $'+f(o?rev(i):l.r)+' cada '+ft(te(i)));
-set(c.ms,nx?'Al llegar a '+nx+', va el doble de rápido':'Velocidad al máximo');
-c.bar.style.transform='scaleX('+(S.g[i]&&te(i)<.25?1:Math.min(1,Math.max(0,S.p[i])))+')';
-set(c.bl1,(o?'Comprar':'Abrir')+' ×'+n);
-set(c.bc1,'$'+f(k));
-c.buy.disabled=S.m<k;
-set(c.bl2,S.g[i]?'Automático':'Jefe de taller');
-set(c.bc2,S.g[i]?'✔':'$'+f(l.m));
-c.mgr.disabled=S.g[i]||!o||S.m<l.m;
-c.mgr.classList.toggle('done',S.g[i]);
-if(o&&S.g[i])inc+=rev(i)/te(i);
-});
-G.forEach((g,j)=>{
-const u=ub[j];
-set(u.l,g[1]+' '+g[0]);
-set(u.s,'Ingresos de todo ×'+g[3]);
-set(u.c,S.u[j]?'✔':'$'+f(g[2]));
-u.b.disabled=S.u[j]||S.m<g[2];
-u.b.classList.toggle('done',S.u[j]);
-});
-set(mEl,'$'+f(S.m));
-set(iEl,inc?'+$'+f(inc)+'/s':'Toca para producir');
-mb.forEach(([v,b])=>b.setAttribute('aria-pressed',String(mode===v)));
+
+function permanentMultiplier(){
+ return 1+S.permanent.production*.25+S.permanent.master*.5;
 }
-let last=performance.now();
-function frame(t){
-const dt=Math.max(0,(t-last)/1000);last=t;
-if(dt>20)away(dt);else advance(dt);
-draw();scene(dt);requestAnimationFrame(frame);
+
+function marketMultiplier(){
+ let m=1;
+ marketDefs.forEach((d,i)=>m+=S.market[i]*d.mult);
+ return m;
 }
-if(S.ts){const d=(Date.now()-S.ts)/1000;if(d>20)away(d)}
-setInterval(save,5000);
-addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-addEventListener('pagehide',save);
-draw();requestAnimationFrame(frame);
-})();
-</script>
-</body>
-</html>
+
+function prestigeMultiplier(){
+ return 1+S.prestiges*.1;
+}
+
+function globalMultiplier(){
+ return permanentMultiplier()*marketMultiplier()*prestigeMultiplier();
+}
+
+function incomePerSecond(){
+ let total=0;
+ S.factories.forEach((f,i)=>{
+  if(f.count>0&&f.manager){
+   total+=f.count*definitions[i].base*Math.pow(1.15,f.level-1);
+  }
+ });
+ return total*globalMultiplier();
+}
+
+function factoryCost(i){
+ const f=S.factories[i];
+ const discount=Math.max(.5,1-S.permanent.discount*.1);
+ return definitions[i].cost*Math.pow(1.16,f.count)*discount;
+}
+
+function costFor(i,n){
+ let total=0;
+ let c=factoryCost(i);
+ for(let x=0;x<n;x++){
+  total+=c;
+  c*=1.16;
+ }
+ return total;
+}
+
+function maxAffordable(i){
+ let cash=S.money,total=0,n=0,c=factoryCost(i);
+ while(cash>=c&&n<100000){
+  cash-=c;total+=c;n++;c*=1.16;
+ }
+ return {n,total};
+}
+
+function setMode(n){
+ buyMode=n;
+ document.getElementById("mode1").style.background=n===1?"#b77a29":"#36556b";
+ document.getElementById("mode10").style.background=n===10?"#b77a29":"#36556b";
+ document.getElementById("modeMax").style.background=n==="max"?"#b77a29":"#36556b";
+ render();
+}
+
+function buyFactory(i){
+ const f=S.factories[i];
+ let n=buyMode==="max"?maxAffordable(i).n:buyMode;
+ if(n<1)return;
+ const total=costFor(i,n);
+ if(S.money<total)return;
+ S.money-=total;
+ f.count+=n;
+ saveGame();render();
+}
+
+function upgradeFactory(i){
+ const f=S.factories[i];
+ const cost=definitions[i].cost*8*Math.pow(2,f.level-1);
+ if(S.money<cost)return;
+ S.money-=cost;
+ f.level++;
+ saveGame();render();
+}
+
+function hireManager(i){
+ const f=S.factories[i];
+ const cost=definitions[i].cost*20;
+ if(f.manager||S.money<cost||f.count<1)return;
+ S.money-=cost;f.manager=true;
+ saveGame();render();
+}
+
+function collectClick(){
+ const amount=Math.max(1,1+incomePerSecond()*.5);
+ S.money+=amount;S.life+=amount;
+ render();
+}
+
+function buyMarket(i){
+ const cost=marketDefs[i].cost*Math.pow(2.1,S.market[i]);
+ if(S.money<cost)return;
+ S.money-=cost;S.market[i]++;
+ saveGame();render();
+}
+
+function buyPermanent(i){
+ const d=permanentDefs[i];
+ if(S.gems<d.cost)return;
+ S.gems-=d.cost;S.permanent[d.key]++;
+ saveGame();render();
+}
+
+function prestigeReward(){
+ return Math.max(0,Math.floor(Math.sqrt(S.life/100000)));
+}
+
+function prestige(){
+ const reward=prestigeReward();
+ if(reward<1){
+  alert("Todavía necesitas producir más para conseguir gemas de prestigio.");
+  return;
+ }
+ if(!confirm("¿Quieres reiniciar tu imperio y recibir "+reward+" gemas? Conservarás tus mejoras permanentes y gemas."))return;
+
+ S.gems+=reward;
+ S.prestiges++;
+ S.money=100*(1+S.permanent.capital);
+ S.life=0;
+ S.factories=definitions.map(()=>({count:0,level:1,manager:false}));
+ S.market=[0,0,0];
+ saveGame();render();showTab("factories",document.querySelector(".tab"));
+}
+
+function showTab(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(button)button.classList.add("active");
+}
+
+function renderFactories(){
+ const root=document.getElementById("factoryList");
+ root.innerHTML="";
+ definitions.forEach((d,i)=>{
+  const f=S.factories[i];
+  const cost=factoryCost(i);
+  const n=buyMode==="max"?maxAffordable(i).n:buyMode;
+  const total=n?costFor(i,n):cost;
+  const upgradeCost=d.cost*8*Math.pow(2,f.level-1);
+  const managerCost=d.cost*20;
+
+  const el=document.createElement("div");
+  el.className="card factory";
+  el.innerHTML=`
+   <div class="factory-head">
+    <div><div class="factory-name">${d.icon} ${d.name}</div><div class="muted">${d.desc}</div></div>
+    <div class="level">Nivel ${f.level}</div>
+   </div>
+   <div class="scene"><canvas id="factoryCanvas${i}" width="600" height="230"></canvas></div>
+   <div class="factory-info">
+    <span>Unidades: <b>${fmt(f.count)}</b></span>
+    <span>${f.manager?"🤖 Automatizada":"🧑 Manual"}</span>
+   </div>
+   <div class="factory-info">
+    <span>Producción: ${fmt(f.count*d.base*Math.pow(1.15,f.level-1)*globalMultiplier())}/s</span>
+    <span>Compra: $${fmt(total)}</span>
+   </div>
+   <div class="actions">
+    <button onclick="buyFactory(${i})" ${S.money<total||n===0?"disabled":""}>Comprar ${n||"—"}</button>
+    <button class="secondary" onclick="upgradeFactory(${i})" ${S.money<upgradeCost?"disabled":""}>Mejorar $${fmt(upgradeCost)}</button>
+    <button class="green" onclick="hireManager(${i})" ${f.manager||!f.count||S.money<managerCost?"disabled":""}>${f.manager?"Automatizada":"Contratar jefe"} · $${fmt(managerCost)}</button>
+    <button class="dark" onclick="collectClick()">Producir ahora</button>
+   </div>`;
+  root.appendChild(el);
+ });
+ definitions.forEach((_,i)=>drawFactory(i));
+}
+
+function renderMarket(){
+ const root=document.getElementById("marketList");
+ root.innerHTML="";
+ marketDefs.forEach((d,i)=>{
+  const cost=d.cost*Math.pow(2.1,S.market[i]);
+  const el=document.createElement("div");
+  el.className="card";
+  el.innerHTML=`
+   <div class="upgrade">
+    <div><b>${d.name}</b><div class="muted">${d.desc}</div><div class="muted">Nivel ${S.market[i]}</div></div>
+    <button onclick="buyMarket(${i})" ${S.money<cost?"disabled":""}>$${fmt(cost)}</button>
+   </div>`;
+  root.appendChild(el);
+ });
+}
+
+function renderShop(){
+ const root=document.getElementById("shopList");
+ root.innerHTML="";
+ permanentDefs.forEach((d,i)=>{
+  const level=S.permanent[d.key];
+  const el=document.createElement("div");
+  el.className="card";
+  el.innerHTML=`
+   <div class="upgrade">
+    <div><b>${d.name}</b><div class="muted">${d.desc}</div><div class="muted">Nivel ${level}</div></div>
+    <button class="blue" onclick="buyPermanent(${i})" ${S.gems<d.cost?"disabled":""}>💎 ${d.cost}</button>
+   </div>`;
+  root.appendChild(el);
+ });
+}
+
+function renderPrestige(){
+ const reward=prestigeReward();
+ document.getElementById("prestigeReward").textContent=fmt(reward);
+ document.getElementById("prestigeInfo").textContent=
+  reward>0?"¡Ya puedes renacer y conseguir gemas!":"Sigue produciendo. Consigues gemas al alcanzar suficiente producción acumulada.";
+ document.getElementById("permanentInfo").innerHTML=
+  "Multiplicador permanente: ×"+permanentMultiplier().toFixed(2)+
+  "<br>Multiplicador de prestigio: ×"+prestigeMultiplier().toFixed(2)+
+  "<br>Prestigios realizados: "+S.prestiges;
+}
+
+function render(){
+ document.getElementById("money").textContent="$"+fmt(S.money);
+ document.getElementById("gems").textContent=fmt(S.gems);
+ document.getElementById("income").textContent="$"+fmt(incomePerSecond());
+ document.getElementById("empireText").textContent=
+  S.factories.reduce((a,f)=>a+f.count,0)+" instalaciones · "+S.prestiges+" prestigios";
+ renderFactories();renderMarket();renderShop();renderPrestige();
+}
+
+/* DIBUJO DE MAQUETAS INDUSTRIALES */
+let animationFrame=0;
+
+function drawFactory(i){
+ const canvas=document.getElementById("factoryCanvas"+i);
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ const f=S.factories[i];
+ const d=definitions[i];
+ const w=canvas.width,h=canvas.height;
+ const t=animationFrame;
+
+ ctx.clearRect(0,0,w,h);
+
+ // Suelo y camino
+ ctx.fillStyle="#71836d";
+ ctx.fillRect(0,155,w,75);
+ ctx.fillStyle="#b9b8a8";
+ ctx.fillRect(0,190,w,40);
+ ctx.fillStyle="#ded8bd";
+ for(let x=0;x<w;x+=65)ctx.fillRect(x,207,32,3);
+
+ // Edificio principal
+ const wall=d.color;
+ ctx.fillStyle="#3d4548";
+ ctx.fillRect(95,80,390,95);
+ ctx.fillStyle=wall;
+ ctx.fillRect(105,90,370,85);
+
+ // Pared lateral con efecto de profundidad
+ ctx.fillStyle="#39464b";
+ ctx.beginPath();ctx.moveTo(475,90);ctx.lineTo(520,70);ctx.lineTo(520,155);ctx.lineTo(475,175);ctx.fill();
+
+ // Techo
+ ctx.fillStyle="#394b56";
+ ctx.beginPath();ctx.moveTo(90,90);ctx.lineTo(150,52);ctx.lineTo(485,52);ctx.lineTo(475,90);ctx.fill();
+ ctx.fillStyle="#667984";
+ ctx.fillRect(150,52,335,8);
+
+ // Ventanas
+ for(let x=125;x<450;x+=62){
+  ctx.fillStyle="#253b49";
+  ctx.fillRect(x,108,35,35);
+  ctx.fillStyle="#9bc9d0";
+  ctx.fillRect(x+4,112,27,27);
+  ctx.fillStyle="#536f78";
+  ctx.fillRect(x+16,112,3,27);
+  ctx.fillRect(x+4,124,27,3);
+ }
+
+ // Chimenea
+ ctx.fillStyle="#7b7770";
+ ctx.fillRect(405,18,30,48);
+ ctx.fillStyle="#b8b3a7";
+ ctx.fillRect(400,16,40,8);
+ ctx.fillStyle="#a74e3d";
+ for(let y=27;y<58;y+=15)ctx.fillRect(405,y,30,6);
+
+ // Humo animado
+ for(let j=0;j<3;j++){
+  const phase=(t/18+j*30)%95;
+  ctx.globalAlpha=.35*(1-phase/120);
+  ctx.fillStyle="#edf2ed";
+  ctx.beginPath();
+  ctx.arc(420+j*2-phase*.08,10-phase*.55,7+phase*.09,0,Math.PI*2);
+  ctx.fill();
+ }
+ ctx.globalAlpha=1;
+
+ // Puerta industrial
+ ctx.fillStyle="#25323a";
+ ctx.fillRect(260,132,62,43);
+ ctx.fillStyle="#9b9b8a";
+ ctx.fillRect(266,138,50,37);
+ ctx.fillStyle="#4c5c60";
+ ctx.fillRect(290,138,3,37);
+
+ // Cartel de fábrica
+ ctx.fillStyle="#e6d3a1";
+ ctx.fillRect(170,67,150,18);
+ ctx.fillStyle="#283744";
+ ctx.font="bold 12px Arial";
+ ctx.textAlign="center";
+ ctx.fillText(d.name.toUpperCase(),245,80);
+
+ // Elementos propios de cada industria
+ if(i===0){
+  // Bobinas de hilo
+  for(let x=130;x<=410;x+=55){
+   ctx.fillStyle="#e9dfc6";ctx.fillRect(x,158,24,22);
+   ctx.fillStyle="#c8a77b";ctx.fillRect(x+4,153,16,30);
+   ctx.strokeStyle="#8d5b40";ctx.lineWidth=2;
+   for(let y=158;y<180;y+=5){ctx.beginPath();ctx.moveTo(x+4,y);ctx.lineTo(x+20,y);ctx.stroke();}
+  }
+ }else if(i===1){
+  // Telares
+  for(let x=145;x<420;x+=85){
+   ctx.fillStyle="#344c58";ctx.fillRect(x,145,55,35);
+   ctx.fillStyle="#d8c8a5";ctx.fillRect(x+5,151,45,18);
+   ctx.strokeStyle="#8b765d";
+   for(let k=0;k<8;k++){ctx.beginPath();ctx.moveTo(x+8+k*5,151);ctx.lineTo(x+8+k*5,169);ctx.stroke();}
+  }
+ }else if(i===2){
+  // Camisetas
+  for(let x=145;x<410;x+=65){
+   ctx.fillStyle=["#e9e9df","#d54d43","#3c8bb4"][Math.floor(x/65)%3];
+   ctx.beginPath();ctx.moveTo(x+8,150);ctx.lineTo(x,155);ctx.lineTo(x+8,165);ctx.lineTo(x+14,160);ctx.lineTo(x+14,179);ctx.lineTo(x+42,179);ctx.lineTo(x+42,160);ctx.lineTo(x+49,165);ctx.lineTo(x+57,155);ctx.lineTo(x+49,150);ctx.lineTo(x+40,154);ctx.lineTo(x+17,154);ctx.fill();
+  }
+ }else if(i===3){
+  // Rollos de mezclilla
+  for(let x=145;x<420;x+=65){
+   ctx.fillStyle="#315b8c";ctx.fillRect(x,153,48,22);
+   ctx.fillStyle="#6c9ac0";ctx.beginPath();ctx.ellipse(x+24,153,24,8,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#d7c7a2";ctx.beginPath();ctx.ellipse(x+24,153,7,4,0,0,Math.PI*2);ctx.fill();
+  }
+ }else if(i==
