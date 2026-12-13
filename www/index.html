@@ -653,9 +653,9 @@ function audio(){
   return audioCtx;
 }
 
-/* Música original guardada dentro de www/assets */
+/* Música original guardada dentro de www */
 
-const musicAudio=new Audio('assets/textil_tycoon_ambient_loop.mp3');
+const musicAudio=new Audio('textil_tycoon_ambient_loop.mp3');
 musicAudio.loop=true;
 musicAudio.preload='auto';
 musicAudio.volume=Math.max(0,Math.min(1,prefs.musicVol/100));
