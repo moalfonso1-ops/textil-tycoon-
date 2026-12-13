@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.textiltycoon.game",
+  "appName": "Textil Tycoon",
+  "webDir": "www",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto"
+  }
+}
