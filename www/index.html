@@ -102,6 +102,41 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin:18px 0}
 </main>
 <div id="toast"></div>
 
+<div id="settingsPanel" role="dialog" aria-modal="true">
+ <section class="settings-box">
+  <div class="settings-title">
+   <h2>⚙️ Ajustes</h2>
+   <button id="closeSettings">✕</button>
+  </div>
+
+  <div class="setting-row">
+   <label>Efectos de sonido
+    <input id="soundEnabled" type="checkbox" checked>
+   </label>
+   <input id="soundVolume" type="range" min="0" max="100" value="55">
+  </div>
+
+  <div class="setting-row">
+   <label>Música de fondo
+    <input id="musicEnabled" type="checkbox">
+   </label>
+   <input id="musicVolume" type="range" min="0" max="100" value="22">
+   <p class="muted">Música instrumental suave.</p>
+  </div>
+
+  <div class="setting-row">
+   <b>☁️ Cuenta y sincronización</b>
+   <button id="googleConnect">G · Conectar con Google</button>
+   <p class="muted">La conexión real necesita configurar Google y Firebase. Tu progreso sigue guardándose en este dispositivo.</p>
+  </div>
+
+  <div class="settings-actions">
+   <button id="saveSettings" class="success">Guardar ajustes</button>
+   <button id="closeSettings2" class="secondary">Cerrar</button>
+  </div>
+ </section>
+</div>
+
 <script>
 (()=>{
 'use strict';
