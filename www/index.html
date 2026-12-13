@@ -1,37 +1,31 @@
-w
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#263b50">
+<meta name="description" content="Construye tu imperio industrial textil en Textil Tycoon.">
 <title>Textil Tycoon</title>
 
-#settingsBtn{min-height:36px;padding:6px 12px;font-size:14px;background:#49677c}
-#settingsPanel{position:fixed;inset:0;background:#142330bb;z-index:30;display:none;align-items:center;justify-content:center;padding:16px}
-#settingsPanel.open{display:flex}
-.settings-box{width:100%;max-width:440px;max-height:88vh;overflow:auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 15px 50px #0005}
-.settings-title{display:flex;justify-content:space-between;align-items:center}
-.setting-row{padding:13px 0;border-bottom:1px solid #d3dce1}
-.setting-row label{display:flex;justify-content:space-between;align-items:center;font-weight:700}
-.setting-row input[type=range]{width:100%;accent-color:#315b76}
-.setting-row input[type=checkbox]{width:22px;height:22px}
-.settings-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-#googleConnect{width:100%;margin-top:12px;background:white;color:#26343d;border:1px solid #c8d1d6}
 <style>
 *{box-sizing:border-box}
-:root{--bg:#e9edf0;--panel:#fff;--ink:#26343d;--muted:#687780;--blue:#315b76;--gold:#d9a441;--line:#d3dce1}
+:root{
+ --bg:#e9edf0;--panel:#fff;--ink:#26343d;
+ --muted:#687780;--blue:#315b76;--gold:#d9a441;
+ --line:#d3dce1
+}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
 header{position:sticky;top:0;z-index:5;background:#263b50;color:white;box-shadow:0 3px 12px #0003}
 #scene{display:block;width:100%;height:auto;aspect-ratio:12/5;background:#a9c5d1}
 .headrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px}
 h1{font-size:18px;margin:0}
+h2{font-size:18px;margin:22px 2px 9px}
 #money{font-size:27px;font-weight:900;color:#f5cf73}
 #income{font-size:13px;color:#b9e5c9}
 #gemline{font-size:14px;color:#bce3ff;font-weight:700}
 main{max-width:620px;margin:auto;padding:12px 12px 40px}
 .tip{font-size:13px;color:var(--muted);margin:4px 2px 12px}
-h2{font-size:18px;margin:22px 2px 9px}
 #factories,#upgrades{display:grid;gap:10px}
 .card{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent,#8795bc);border-radius:13px;padding:11px;box-shadow:0 2px 0 var(--line)}
 .factory-head{display:flex;align-items:center;gap:11px}
@@ -52,17 +46,31 @@ button.success{background:#218456;color:white}
 .upgrade span{display:block}
 .upgrade small{display:block;font-weight:400;opacity:.85}
 #reset{margin-top:20px;width:100%;background:transparent;color:var(--muted);border:1px solid var(--line)}
-#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#263b50;color:white;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%;text-align:center}
+#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#263b50;color:white;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;max-width:90%;text-align:center}
 #toast.show{opacity:1}
 .storegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .storegrid button{min-height:65px}
 #prestige{width:100%;margin-top:9px;background:#8b5bc4}
 footer{font-size:12px;color:var(--muted);text-align:center;margin:18px 0}
+#settingsBtn{min-height:36px;padding:6px 12px;font-size:14px;background:#49677c}
+#settingsPanel{position:fixed;inset:0;background:#142330bb;z-index:30;display:none;align-items:center;justify-content:center;padding:16px}
+#settingsPanel.open{display:flex}
+.settings-box{width:100%;max-width:440px;max-height:88vh;overflow:auto;background:white;border-radius:18px;padding:18px;box-shadow:0 15px 50px #0005}
+.settings-title{display:flex;justify-content:space-between;align-items:center}
+.setting-row{padding:13px 0;border-bottom:1px solid var(--line)}
+.setting-row label{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.setting-row input[type=range]{width:100%;accent-color:#315b76}
+.setting-row input[type=checkbox]{width:22px;height:22px}
+.settings-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#googleConnect{width:100%;margin-top:12px;background:white;color:#26343d;border:1px solid #c8d1d6}
+[hidden]{display:none!important}
 </style>
 </head>
+
 <body>
 <header>
-<canvas id="scene" width="720" height="300" aria-label="Maquetas industriales textiles animadas"></canvas>
+<canvas id="scene" width="720" height="300" aria-label="Maquetas industriales textiles"></canvas>
+
 <div class="headrow">
 <h1>🏭 TEXTIL TYCOON</h1>
 <div id="buyModes">
@@ -71,16 +79,22 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin:18px 0}
 <button data-mode="max">Máx.</button>
 </div>
 </div>
+
 <div class="headrow">
-<div><div id="money"><div class="headrow" style="justify-content:flex-end;padding-top:0">
-<button id="settingsBtn">⚙️ Ajustes</button>
-</div>$4</div><div id="income">Toca una fábrica para producir</div></div>
+<div>
+<div id="money">$4</div>
+<div id="income">Toca una fábrica para producir</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px">
 <div id="gemline">💎 <span id="gems">0</span></div>
+<button id="settingsBtn">⚙️ Ajustes</button>
+</div>
 </div>
 </header>
 
 <main>
 <p class="tip">Toca una fábrica para producir. Contrata jefes para automatizarla.</p>
+
 <div id="factories"></div>
 
 <h2>📈 Marca y mercado</h2>
@@ -88,13 +102,18 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin:18px 0}
 
 <h2>💎 Tienda y prestigio</h2>
 <section class="card" style="--accent:#8b5bc4">
-<div class="muted">Gemas disponibles: <b id="storeGems">0</b> · Prestigios: <b id="prestigeCount">0</b></div>
+<div class="muted">
+Gemas disponibles: <b id="storeGems">0</b> ·
+Prestigios: <b id="prestigeCount">0</b>
+</div>
+
 <div class="storegrid" style="margin-top:10px">
 <button id="triple">🚀 Ingresos ×3 permanente<br>20 💎</button>
 <button id="removeAds" class="secondary">🚫 Quitar anuncios<br>10 💎</button>
 <button id="gemPack" class="secondary">✨ Obtener 5 gemas<br>Gratis (prueba)</button>
 <button id="gemPack2" class="secondary">✨ Obtener 20 gemas<br>Gratis (prueba)</button>
 </div>
+
 <button id="prestige">⭐ Prestigio: ganar 5 gemas y +15% permanente</button>
 <p class="muted" id="prestigeInfo">Requisito: $1.000.000 y abrir 3 fábricas.</p>
 </section>
@@ -102,41 +121,44 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin:18px 0}
 <button id="reset">Reiniciar partida normal</button>
 <footer>El progreso se guarda automáticamente en este dispositivo.</footer>
 </main>
+
 <div id="toast"></div>
 
-<div id="settingsPanel" role="dialog" aria-modal="true">
- <section class="settings-box">
-  <div class="settings-title">
-   <h2>⚙️ Ajustes</h2>
-   <button id="closeSettings">✕</button>
-  </div>
+<div id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+<section class="settings-box">
+<div class="settings-title">
+<h2 id="settingsHeading">⚙️ Ajustes</h2>
+<button id="closeSettings">✕</button>
+</div>
 
-  <div class="setting-row">
-   <label>Efectos de sonido
-    <input id="soundEnabled" type="checkbox" checked>
-   </label>
-   <input id="soundVolume" type="range" min="0" max="100" value="55">
-  </div>
+<div class="setting-row">
+<label>Efectos de sonido
+<input id="soundEnabled" type="checkbox">
+</label>
+<input id="soundVolume" type="range" min="0" max="100" value="55">
+</div>
 
-  <div class="setting-row">
-   <label>Música de fondo
-    <input id="musicEnabled" type="checkbox">
-   </label>
-   <input id="musicVolume" type="range" min="0" max="100" value="22">
-   <p class="muted">Música instrumental suave.</p>
-  </div>
+<div class="setting-row">
+<label>Música de fondo
+<input id="musicEnabled" type="checkbox">
+</label>
+<input id="musicVolume" type="range" min="0" max="100" value="22">
+<p class="muted">Música instrumental generada por el juego.</p>
+</div>
 
-  <div class="setting-row">
-   <b>☁️ Cuenta y sincronización</b>
-   <button id="googleConnect">G · Conectar con Google</button>
-   <p class="muted">La conexión real necesita configurar Google y Firebase. Tu progreso sigue guardándose en este dispositivo.</p>
-  </div>
+<div class="setting-row">
+<b>☁️ Cuenta y sincronización</b>
+<button id="googleConnect">G · Conectar con Google</button>
+<p class="muted" id="googleStatus">
+Google todavía no está configurado. Próximamente podremos conectar Firebase para sincronizar tus partidas.
+</p>
+</div>
 
-  <div class="settings-actions">
-   <button id="saveSettings" class="success">Guardar ajustes</button>
-   <button id="closeSettings2" class="secondary">Cerrar</button>
-  </div>
- </section>
+<div class="settings-actions">
+<button id="saveSettings" class="success">Guardar ajustes</button>
+<button id="closeSettings2" class="secondary">Cerrar</button>
+</div>
+</section>
 </div>
 
 <script>
@@ -144,6 +166,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin:18px 0}
 'use strict';
 
 const KEY='textil-tycoon-v1';
+const SETTINGS_KEY='textil-tycoon-settings-v1';
 
 const F=[
 {name:'Hilandería',emoji:'🧶',cost:4,revenue:1,time:1,growth:1.07,manager:200,color:'#d9a21b'},
@@ -165,46 +188,54 @@ const thresholds=[25,50,100,200,300,400];
 
 const fresh=()=>({
 m:4,o:F.map(()=>0),g:F.map(()=>false),p:F.map(()=>0),
-run:F.map(()=>false),u:U.map(()=>false),gem:0,prestige:0,
-perm3:false,noAds:false,ts:Date.now()
+run:F.map(()=>false),u:U.map(()=>false),
+gem:0,prestige:0,perm3:false,noAds:false,ts:Date.now()
 });
 
 let S=fresh();
 
 try{
- const old=JSON.parse(localStorage.getItem(KEY));
- if(old&&Array.isArray(old.o)&&old.o.length===F.length){
-  S={...fresh(),...old};
-  S.gem=Number(S.gem)||0;
-  S.prestige=Number(S.prestige)||0;
-  S.perm3=!!S.perm3;
-  S.noAds=!!S.noAds;
- }
+const old=JSON.parse(localStorage.getItem(KEY));
+if(old&&Array.isArray(old.o)&&old.o.length===F.length){
+S={...fresh(),...old};
+S.m=Math.max(0,Number(S.m)||0);
+S.gem=Math.max(0,Number(S.gem)||0);
+S.prestige=Math.max(0,Number(S.prestige)||0);
+S.o=F.map((_,i)=>Math.max(0,Number(old.o[i])||0));
+S.p=F.map((_,i)=>Math.max(0,Number(old.p?.[i])||0));
+S.g=F.map((_,i)=>!!old.g?.[i]);
+S.run=F.map((_,i)=>!!old.run?.[i]);
+S.u=U.map((_,i)=>!!old.u?.[i]);
+S.perm3=!!S.perm3;
+S.noAds=!!S.noAds;
+}
 }catch(e){}
 
 let mode=1,last=performance.now(),toastTimer=0;
 let cards=[];
+let audioCtx=null,musicTimer=null,musicStep=0;
+
 const $=id=>document.getElementById(id);
 
 const fmt=n=>{
- if(!Number.isFinite(n))return '∞';
- if(n<1000)return n<10?String(+n.toFixed(2)):Math.floor(n).toString();
- const suffix=['','K','M','B','Qa','Qi','Sx','Sp','Oc'];
- const x=Math.min(suffix.length-1,Math.floor(Math.log10(n)/3));
- return (n/1000**x).toFixed(2)+suffix[x];
+if(!Number.isFinite(n))return '∞';
+if(n<1000)return n<10?String(+n.toFixed(2)):Math.floor(n).toString();
+const suffix=['','K','M','B','Qa','Qi','Sx','Sp','Oc'];
+const x=Math.min(suffix.length-1,Math.floor(Math.log10(n)/3));
+return (n/1000**x).toFixed(2)+suffix[x];
 };
 
 const save=()=>{
- S.ts=Date.now();
- try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+S.ts=Date.now();
+try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 };
 
 const toast=t=>{
- const el=$('toast');
- el.textContent=t;
- el.classList.add('show');
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+const el=$('toast');
+el.textContent=t;
+el.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
 };
 
 const multiplier=()=>U.reduce((v,u,i)=>S.u[i]?v*u.mult:v,1)*(S.perm3?3:1)*1.15**S.prestige;
@@ -213,647 +244,408 @@ const duration=i=>F[i].time/speed(i);
 const revenue=i=>F[i].revenue*S.o[i]*multiplier();
 
 const cost=(i,n)=>{
- const f=F[i],base=f.cost*f.growth**S.o[i];
- return base*(f.growth**n-1)/(f.growth-1);
+const f=F[i],base=f.cost*f.growth**S.o[i];
+return base*(f.growth**n-1)/(f.growth-1);
 };
 
 const quantity=i=>{
- if(mode!=='max')return mode;
- const f=F[i],base=f.cost*f.growth**S.o[i];
- return Math.max(1,Math.min(1000,Math.floor(
- Math.log(1+S.m*(f.growth-1)/base)/Math.log(f.growth)+1e-9
- )));
+if(mode!=='max')return mode;
+const f=F[i],base=f.cost*f.growth**S.o[i];
+return Math.max(1,Math.min(1000,Math.floor(
+Math.log(1+S.m*(f.growth-1)/base)/Math.log(f.growth)+1e-9
+)));
 };
 
 function advance(dt){
- for(let i=0;i<F.length;i++){
-  if(!S.o[i]||!(S.g[i]||S.run[i]))continue;
-  S.p[i]+=dt/duration(i);
-  if(S.p[i]>=1){
-   const count=S.g[i]?Math.floor(S.p[i]):1;
-   S.m+=revenue(i)*count;
-   S.p[i]=S.g[i]?S.p[i]-count:0;
-   if(!S.g[i])S.run[i]=false;
-  }
- }
+for(let i=0;i<F.length;i++){
+if(!S.o[i]||!(S.g[i]||S.run[i]))continue;
+S.p[i]+=dt/duration(i);
+if(S.p[i]>=1){
+const count=S.g[i]?Math.floor(S.p[i]):1;
+S.m+=revenue(i)*count;
+S.p[i]=S.g[i]?S.p[i]-count:0;
+if(!S.g[i])S.run[i]=false;
+}
+}
 }
 
 function offline(dt){
- const before=S.m;
- advance(Math.min(dt,28800));
- if(S.m>before)toast('Mientras no estabas ganaste $'+fmt(S.m-before));
+const before=S.m;
+advance(Math.min(dt,28800));
+if(S.m>before)toast('Mientras no estabas ganaste $'+fmt(S.m-before));
 }
 
-/* ICONOS DE LAS FÁBRICAS */
 function drawFactory(canvas,i){
- const c=canvas.getContext('2d'),col=F[i].color;
- c.clearRect(0,0,100,100);
- c.fillStyle=col+'22';
- c.beginPath();c.arc(50,50,48,0,Math.PI*2);c.fill();
+const c=canvas.getContext('2d'),col=F[i].color;
+c.clearRect(0,0,100,100);
+c.fillStyle=col+'22';
+c.beginPath();c.arc(50,50,48,0,Math.PI*2);c.fill();
 
- c.fillStyle='#35434a';
- c.fillRect(12,43,76,43);
- c.fillStyle=col;
- c.beginPath();
- c.moveTo(8,45);c.lineTo(50,13);c.lineTo(92,45);
- c.closePath();c.fill();
+c.fillStyle='#35434a';c.fillRect(12,43,76,43);
+c.fillStyle=col;
+c.beginPath();c.moveTo(8,45);c.lineTo(50,13);c.lineTo(92,45);c.closePath();c.fill();
 
- c.fillStyle='#ffe9b0';
- c.fillRect(21,53,15,14);
- c.fillRect(64,53,15,14);
- c.strokeStyle='#26343d';c.lineWidth=2;
- c.strokeRect(21,53,15,14);
- c.strokeRect(64,53,15,14);
+c.fillStyle='#ffe9b0';
+c.fillRect(21,53,15,14);c.fillRect(64,53,15,14);
+c.strokeStyle='#26343d';c.lineWidth=2;
+c.strokeRect(21,53,15,14);c.strokeRect(64,53,15,14);
 
- c.fillStyle='#202c34';c.fillRect(43,59,14,27);
- c.fillStyle='#e5e9f5';c.fillRect(48,62,4,20);
+c.fillStyle='#202c34';c.fillRect(43,59,14,27);
+c.fillStyle='#e5e9f5';c.fillRect(48,62,4,20);
+c.fillStyle='#596b70';c.fillRect(72,20,10,25);
+c.fillStyle='#dce4e0';c.fillRect(70,17,14,5);
 
- c.fillStyle='#596b70';c.fillRect(72,20,10,25);
- c.fillStyle='#dce4e0';c.fillRect(70,17,14,5);
+c.strokeStyle='#fff2d0';c.lineWidth=2;
 
- c.strokeStyle='#fff2d0';c.lineWidth=2;
-
- if(i===0){
-  c.beginPath();c.arc(50,49,10,0,Math.PI*2);c.stroke();
-  c.beginPath();c.arc(50,49,5,0,Math.PI*2);c.stroke();
- }
- if(i===1){
-  for(let x=40;x<=60;x+=5){
-   c.beginPath();c.moveTo(x,38);c.lineTo(x,58);c.stroke();
-  }
-  c.beginPath();c.moveTo(36,48);c.lineTo(64,48);c.stroke();
- }
- if(i===2){
-  c.beginPath();c.moveTo(44,39);c.lineTo(39,45);
-  c.lineTo(44,55);c.lineTo(48,51);c.lineTo(48,61);
-  c.lineTo(56,61);c.lineTo(56,51);c.lineTo(60,55);
-  c.lineTo(65,45);c.lineTo(60,39);c.closePath();c.stroke();
- }
- if(i===3){
-  c.strokeRect(42,39,16,22);
-  c.beginPath();c.moveTo(44,46);c.lineTo(56,46);
-  c.moveTo(44,52);c.lineTo(56,52);c.stroke();
- }
- if(i===4){
-  c.beginPath();c.arc(50,49,12,0,Math.PI*2);
-  c.arc(50,49,6,0,Math.PI*2);c.stroke();
- }
- if(i===5){
-  c.beginPath();c.moveTo(50,35);c.lineTo(41,46);
-  c.lineTo(36,61);c.lineTo(64,61);c.lineTo(59,46);
-  c.closePath();c.stroke();
- }
+if(i===0){
+c.beginPath();c.arc(50,49,10,0,Math.PI*2);c.stroke();
+c.beginPath();c.arc(50,49,5,0,Math.PI*2);c.stroke();
+}
+if(i===1){
+for(let x=40;x<=60;x+=5){
+c.beginPath();c.moveTo(x,38);c.lineTo(x,58);c.stroke();
+}
+c.beginPath();c.moveTo(36,48);c.lineTo(64,48);c.stroke();
+}
+if(i===2){
+c.beginPath();c.moveTo(44,39);c.lineTo(39,45);
+c.lineTo(44,55);c.lineTo(48,51);c.lineTo(48,61);
+c.lineTo(56,61);c.lineTo(56,51);c.lineTo(60,55);
+c.lineTo(65,45);c.lineTo(60,39);c.closePath();c.stroke();
+}
+if(i===3){
+c.strokeRect(42,39,16,22);
+c.beginPath();c.moveTo(44,46);c.lineTo(56,46);
+c.moveTo(44,52);c.lineTo(56,52);c.stroke();
+}
+if(i===4){
+c.beginPath();c.arc(50,49,12,0,Math.PI*2);
+c.arc(50,49,6,0,Math.PI*2);c.stroke();
+}
+if(i===5){
+c.beginPath();c.moveTo(50,35);c.lineTo(41,46);
+c.lineTo(36,61);c.lineTo(64,61);c.lineTo(59,46);
+c.closePath();c.stroke();
+}
 }
 
-/* CONSTRUCCIÓN DE LA INTERFAZ */
 function build(){
- F.forEach((f,i)=>{
-  const el=document.createElement('section');
-  el.className='card';
-  el.style.setProperty('--accent',f.color);
+F.forEach((f,i)=>{
+const el=document.createElement('section');
+el.className='card';
+el.style.setProperty('--accent',f.color);
 
-  el.innerHTML=`
-  <div class="factory-head">
-   <canvas class="factory-icon" width="100" height="100"></canvas>
-   <div class="details">
-    <strong>${f.emoji} ${f.name}</strong>
-    <span class="muted own"></span>
-    <div class="progress"><i></i></div>
-    <span class="muted rev"></span>
-    <span class="muted speed"></span>
-   </div>
-  </div>
-  <div class="actions">
-   <button class="buy"></button>
-   <button class="manager secondary"></button>
-  </div>`;
+el.innerHTML=`
+<div class="factory-head">
+<canvas class="factory-icon" width="100" height="100"></canvas>
+<div class="details">
+<strong>${f.emoji} ${f.name}</strong>
+<span class="muted own"></span>
+<div class="progress"><i></i></div>
+<span class="muted rev"></span>
+<span class="muted speed"></span>
+</div>
+</div>
+<div class="actions">
+<button class="buy"></button>
+<button class="manager secondary"></button>
+</div>`;
 
-  $('factories').append(el);
-  drawFactory(el.querySelector('canvas'),i);
+$('factories').append(el);
+drawFactory(el.querySelector('canvas'),i);
 
-  const q=s=>el.querySelector(s);
-  const card={
-   el,own:q('.own'),bar:q('.progress i'),
-   rev:q('.rev'),speed:q('.speed'),
-   buy:q('.buy'),manager:q('.manager')
-  };
+const q=s=>el.querySelector(s);
+const card={
+el,own:q('.own'),bar:q('.progress i'),
+rev:q('.rev'),speed:q('.speed'),
+buy:q('.buy'),manager:q('.manager')
+};
 
-  card.buy.onclick=()=>{
-   const n=quantity(i),price=cost(i,n);
-   if(S.m>=price){
-    S.m-=price;S.o[i]+=n;save();render();
-   }
-  };
+card.buy.onclick=()=>{
+const n=quantity(i),price=cost(i,n);
+if(S.m>=price){
+S.m-=price;S.o[i]+=n;save();render();
+}
+};
 
-  card.manager.onclick=()=>{
-   if(S.o[i]&&!S.g[i]&&S.m>=f.manager){
-    S.m-=f.manager;S.g[i]=true;save();render();
-   }
-  };
+card.manager.onclick=()=>{
+if(S.o[i]&&!S.g[i]&&S.m>=f.manager){
+S.m-=f.manager;S.g[i]=true;save();render();
+}
+};
 
-  el.querySelector('.factory-head').onclick=()=>{
-   if(S.o[i]&&!S.run[i]&&!S.g[i]){
-    S.run[i]=true;
-    toast(f.name+' en producción');
-    save();
-   }
-  };
+el.querySelector('.factory-head').onclick=()=>{
+if(S.o[i]&&!S.run[i]&&!S.g[i]){
+S.run[i]=true;
+toast(f.name+' en producción');
+save();
+}
+};
 
-  cards.push(card);
- });
+cards.push(card);
+});
 
- U.forEach((u,i)=>{
-  const b=document.createElement('button');
-  b.className='upgrade';
-  b.innerHTML=`
-   <span>${u.icon} ${u.name}
-   <small>Ingresos totales ×${u.mult}</small></span>
-   <b></b>`;
+U.forEach((u,i)=>{
+const b=document.createElement('button');
+b.className='upgrade';
+b.innerHTML=`
+<span>${u.icon} ${u.name}
+<small>Ingresos totales ×${u.mult}</small></span>
+<b></b>`;
 
-  b.onclick=()=>{
-   if(!S.u[i]&&S.m>=u.cost){
-    S.m-=u.cost;S.u[i]=true;save();render();
-   }
-  };
+b.onclick=()=>{
+if(!S.u[i]&&S.m>=u.cost){
+S.m-=u.cost;S.u[i]=true;save();render();
+}
+};
 
-  $('upgrades').append(b);
-  u.button=b;
- });
+$('upgrades').append(b);
+u.button=b;
+});
 }
 
-/* ACTUALIZACIÓN DE PANTALLA */
 function render(){
- $('money').textContent='$'+fmt(S.m);
- $('gems').textContent=String(S.gem);
- $('storeGems').textContent=String(S.gem);
- $('prestigeCount').textContent=String(S.prestige);
+$('money').textContent='$'+fmt(S.m);
+$('gems').textContent=String(S.gem);
+$('storeGems').textContent=String(S.gem);
+$('prestigeCount').textContent=String(S.prestige);
 
- let income=0;
+let income=0;
 
- F.forEach((f,i)=>{
-  const c=cards[i],n=quantity(i);
-  const price=cost(i,n);
-  const next=thresholds.find(x=>x>S.o[i]);
+F.forEach((f,i)=>{
+const c=cards[i],n=quantity(i);
+const price=cost(i,n);
+const next=thresholds.find(x=>x>S.o[i]);
 
-  c.el.hidden=i>0&&S.o[i-1]===0;
-  c.own.textContent=S.o[i]?'Propietarias: '+S.o[i]:'Todavía no está abierta';
-  c.rev.textContent='Produce $'+fmt(S.o[i]?revenue(i):f.revenue)+' cada '+duration(i).toFixed(1)+' s';
-  c.speed.textContent=next?'Próxima mejora de velocidad: '+next+' unidades':'Velocidad máxima';
-  c.bar.style.width=(S.g[i]?100:Math.max(0,Math.min(100,S.p[i]*100)))+'%';
+c.el.hidden=i>0&&S.o[i-1]===0;
+c.own.textContent=S.o[i]?'Propietarias: '+S.o[i]:'Todavía no está abierta';
+c.rev.textContent='Produce $'+fmt(S.o[i]?revenue(i):f.revenue)+' cada '+duration(i).toFixed(1)+' s';
+c.speed.textContent=next?'Próxima mejora de velocidad: '+next+' unidades':'Velocidad máxima';
+c.bar.style.width=(S.g[i]?100:Math.max(0,Math.min(100,S.p[i]*100)))+'%';
 
-  c.buy.textContent=(S.o[i]?'Comprar':'Abrir')+' ×'+n+' · $'+fmt(price);
-  c.buy.disabled=S.m<price;
+c.buy.textContent=(S.o[i]?'Comprar':'Abrir')+' ×'+n+' · $'+fmt(price);
+c.buy.disabled=S.m<price;
 
-  c.manager.textContent=S.g[i]?'✓ Automatizada':'Contratar jefe · $'+fmt(f.manager);
-  c.manager.disabled=S.g[i]||!S.o[i]||S.m<f.manager;
-  c.manager.classList.toggle('success',S.g[i]);
+c.manager.textContent=S.g[i]?'✓ Automatizada':'Contratar jefe · $'+fmt(f.manager);
+c.manager.disabled=S.g[i]||!S.o[i]||S.m<f.manager;
+c.manager.classList.toggle('success',S.g[i]);
 
-  if(S.g[i])income+=revenue(i)/duration(i);
- });
+if(S.g[i])income+=revenue(i)/duration(i);
+});
 
- $('income').textContent=income?
- 'Ingresos automáticos: +$'+fmt(income)+'/s':
- 'Toca una fábrica para producir';
+$('income').textContent=income?
+'Ingresos automáticos: +$'+fmt(income)+'/s':
+'Toca una fábrica para producir';
 
- U.forEach((u,i)=>{
-  u.button.querySelector('b').textContent=S.u[i]?'✓ Comprada':'$'+fmt(u.cost);
-  u.button.disabled=S.u[i]||S.m<u.cost;
-  u.button.classList.toggle('success',S.u[i]);
- });
+U.forEach((u,i)=>{
+u.button.querySelector('b').textContent=S.u[i]?'✓ Comprada':'$'+fmt(u.cost);
+u.button.disabled=S.u[i]||S.m<u.cost;
+u.button.classList.toggle('success',S.u[i]);
+});
 
- $('triple').disabled=S.perm3||S.gem<20;
- $('triple').classList.toggle('success',S.perm3);
- $('removeAds').disabled=S.noAds||S.gem<10;
- $('removeAds').classList.toggle('success',S.noAds);
+$('triple').disabled=S.perm3||S.gem<20;
+$('triple').classList.toggle('success',S.perm3);
+$('removeAds').disabled=S.noAds||S.gem<10;
+$('removeAds').classList.toggle('success',S.noAds);
 
- const ready=S.m>=1000000&&S.o.filter(x=>x>0).length>=3;
- $('prestige').disabled=!ready;
- $('prestigeInfo').textContent=ready?
- '¡Ya puedes hacer prestigio! Reinicia dinero, fábricas y mejoras normales.':
- 'Requisito: $1.000.000 y abrir 3 fábricas.';
+const ready=S.m>=1000000&&S.o.filter(x=>x>0).length>=3;
+$('prestige').disabled=!ready;
+$('prestigeInfo').textContent=ready?
+'¡Ya puedes hacer prestigio! Reinicia dinero, fábricas y mejoras normales.':
+'Requisito: $1.000.000 y abrir 3 fábricas.';
 
- document.querySelectorAll('[data-mode]').forEach(b=>
-  b.classList.toggle('success',String(mode)===b.dataset.mode)
- );
+document.querySelectorAll('[data-mode]').forEach(b=>
+b.classList.toggle('success',String(mode)===b.dataset.mode)
+);
 }
 
-/* TIENDA Y VENTAJAS PERMANENTES */
 function buyPermanent(type){
- if(type==='triple'&&!S.perm3&&S.gem>=20){
-  S.gem-=20;S.perm3=true;
-  toast('¡Ingresos ×3 para siempre!');
- }else if(type==='removeAds'&&!S.noAds&&S.gem>=10){
-  S.gem-=10;S.noAds=true;
-  toast('Opción de anuncios desactivada.');
- }
- save();render();
+if(type==='triple'&&!S.perm3&&S.gem>=20){
+S.gem-=20;S.perm3=true;
+toast('¡Ingresos ×3 para siempre!');
+}else if(type==='removeAds'&&!S.noAds&&S.gem>=10){
+S.gem-=10;S.noAds=true;
+toast('Opción de anuncios desactivada.');
+}
+save();render();
 }
 
 $('triple').onclick=()=>buyPermanent('triple');
 $('removeAds').onclick=()=>buyPermanent('removeAds');
 
 $('gemPack').onclick=()=>{
- S.gem+=5;save();render();toast('+5 gemas de prueba');
+S.gem+=5;save();render();toast('+5 gemas de prueba');
 };
 $('gemPack2').onclick=()=>{
- S.gem+=20;save();render();toast('+20 gemas de prueba');
+S.gem+=20;save();render();toast('+20 gemas de prueba');
 };
 
 $('prestige').onclick=()=>{
- if(S.m<1000000||S.o.filter(x=>x>0).length<3)return;
- if(!confirm('¿Confirmas el prestigio? Perderás dinero, fábricas y mejoras normales. Conservarás gemas y mejoras permanentes.'))return;
+if(S.m<1000000||S.o.filter(x=>x>0).length<3)return;
+if(!confirm('¿Confirmas el prestigio? Perderás dinero, fábricas y mejoras normales. Conservarás gemas y mejoras permanentes.'))return;
 
- const keep={
-  gem:S.gem+5,
-  prestige:S.prestige+1,
-  perm3:S.perm3,
-  noAds:S.noAds
- };
+const keep={
+gem:S.gem+5,
+prestige:S.prestige+1,
+perm3:S.perm3,
+noAds:S.noAds
+};
 
- S=fresh();
- Object.assign(S,keep);
- save();render();
- toast('¡Prestigio conseguido! +5 gemas');
+S=fresh();
+Object.assign(S,keep);
+save();render();
+toast('¡Prestigio conseguido! +5 gemas');
 };
 
 $('reset').onclick=()=>{
- if(!confirm('¿Reiniciar la partida normal? Esto borrará también las gemas y el prestigio.'))return;
- S=fresh();save();render();toast('Partida reiniciada');
+if(!confirm('¿Reiniciar la partida normal? Esto borrará también las gemas y el prestigio.'))return;
+S=fresh();save();render();toast('Partida reiniciada');
 };
 
 document.querySelectorAll('[data-mode]').forEach(b=>{
- b.onclick=()=>{
-  mode=b.dataset.mode==='max'?'max':Number(b.dataset.mode);
-  render();
- };
+b.onclick=()=>{
+mode=b.dataset.mode==='max'?'max':Number(b.dataset.mode);
+render();
+};
 });
 
-/* MAQUETAS INDUSTRIALES ANIMADAS */
+/* MAQUETAS INDUSTRIALES */
+
 function drawScene(){
- const canvas=$('scene');
- const c=canvas.getContext('2d');
- const w=720,h=300,t=performance.now()/1000;
+const canvas=$('scene');
+const c=canvas.getContext('2d');
+const w=720,h=300,t=performance.now()/1000;
 
- const sky=c.createLinearGradient(0,0,0,h);
- sky.addColorStop(0,'#a9c5d1');
- sky.addColorStop(.65,'#d6e0d8');
- sky.addColorStop(1,'#a5b6a0');
- c.fillStyle=sky;c.fillRect(0,0,w,h);
+const sky=c.createLinearGradient(0,0,0,h);
+sky.addColorStop(0,'#a9c5d1');
+sky.addColorStop(.65,'#d6e0d8');
+sky.addColorStop(1,'#a5b6a0');
+c.fillStyle=sky;c.fillRect(0,0,w,h);
 
- /* Sol y nubes */
- c.fillStyle='#f4d98d';
- c.beginPath();c.arc(655,45,22,0,Math.PI*2);c.fill();
+c.fillStyle='#f4d98d';
+c.beginPath();c.arc(655,45,22,0,Math.PI*2);c.fill();
 
- for(let j=0;j<5;j++){
-  const x=(j*165+(t*5)%800)-50;
-  c.fillStyle='#ffffffaa';
-  c.beginPath();
-  c.arc(x,45+(j%2)*20,12,0,Math.PI*2);
-  c.arc(x+13,43+(j%2)*20,15,0,Math.PI*2);
-  c.arc(x+28,47+(j%2)*20,11,0,Math.PI*2);
-  c.fill();
- }
-
- /* Suelo */
- c.fillStyle='#66766b';
- c.fillRect(0,235,w,65);
- c.fillStyle='#879486';
- c.fillRect(0,235,w,7);
-
- /* Seis pequeñas fábricas */
- F.forEach((f,i)=>{
-  const x=8+i*119;
-  const active=S.o[i]>0;
-  const base=235;
-  const wall=active?f.color:'#89969a';
-
-  /* Sombra */
-  c.fillStyle='#26343d33';
-  c.fillRect(x+5,base-5,105,9);
-
-  /* Edificio principal */
-  c.fillStyle='#65747a';
-  c.fillRect(x+9,137,96,98);
-
-  c.fillStyle=wall;
-  c.fillRect(x+14,143,86,86);
-
-  /* Techo industrial */
-  c.fillStyle='#45565e';
-  c.beginPath();
-  c.moveTo(x+5,145);
-  c.lineTo(x+57,112);
-  c.lineTo(x+109,145);
-  c.closePath();
-  c.fill();
-
-  c.fillStyle='#aab4b4';
-  c.fillRect(x+17,147,80,5);
-
-  /* Ventanas */
-  for(let k=0;k<3;k++){
-   c.fillStyle=active?'#dce9df':'#9ca8a7';
-   c.fillRect(x+22+k*25,163,16,20);
-   c.strokeStyle='#45565e';
-   c.lineWidth=2;
-   c.strokeRect(x+22+k*25,163,16,20);
-   c.beginPath();
-   c.moveTo(x+30+k*25,163);
-   c.lineTo(x+30+k*25,183);
-   c.stroke();
-  }
-
-  /* Puerta */
-  c.fillStyle='#34444a';
-  c.fillRect(x+43,194,27,41);
-  c.fillStyle='#bdc9c5';
-  c.fillRect(x+48,199,17,31);
-
-  /* Chimenea */
-  c.fillStyle='#596970';
-  c.fillRect(x+78,83,15,49);
-  c.fillStyle='#3e4d54';
-  c.fillRect(x+75,80,21,7);
-  c.fillStyle='#b7c4c2';
-  c.fillRect(x+81,90,9,3);
-
-  /* Humo animado */
-  if(active){
-   for(let p=0;p<3;p++){
-    const rise=(t*17+p*18+i*7)%48;
-    c.globalAlpha=.35-rise/150;
-    c.fillStyle='#f7f7ee';
-    c.beginPath();
-    c.arc(x+85+(p%2)*5,75-rise,5+rise/8,0,Math.PI*2);
-    c.fill();
-   }
-   c.globalAlpha=1;
-  }
-
-  /* Carretes y materiales */
-  c.fillStyle='#e8dfc9';
-  c.fillRect(x+13,211,24,18);
-  c.fillStyle=f.color;
-  c.fillRect(x+17,207,16,23);
-
-  c.fillStyle='#d9e0dc';
-  c.fillRect(x+76,211,22,18);
-  c.fillStyle=f.color;
-  c.fillRect(x+80,207,14,23);
-
-  /* Cinta transportadora */
-  c.fillStyle='#35434a';
-  c.fillRect(x+8,231,99,5);
-  c.fillStyle='#d5d9d2';
-  for(let k=0;k<5;k++){
-   const dot=(k*22+(t*25)%22);
-   c.beginPath();
-   c.arc(x+dot,233,2,0,Math.PI*2);
-   c.fill();
-  }
-
-  /* Rueda de maquinaria animada */
-  if(active){
-   c.save();
-   c.translate(x+57,195);
-   c.rotate(t*(S.g[i]?2.5:1));
-   c.strokeStyle='#e9d6a4';
-   c.lineWidth=3;
-   c.beginPath();
-   c.arc(0,0,9,0,Math.PI*2);
-   c.moveTo(-9,0);c.lineTo(9,0);
-   c.moveTo(0,-9);c.lineTo(0,9);
-   c.stroke();
-   c.restore();
-  }
-
-  /* Letrero */
-  c.fillStyle='#263b50';
-  c.fillRect(x+16,119,80,16);
-  c.fillStyle='#f4e7c8';
-  c.font='bold 8px Arial';
-  c.textAlign='center';
-  c.fillText(['HILANDERÍA','TELAR','CAMISETAS','MEZCLILLA','LANAS','SEDA'][i],x+56,130);
-
-  /* Estado de la fábrica */
-  c.fillStyle=active?'#f4d98d':'#e2e5df';
-  c.font='bold 10px Arial';
-  c.fillText(active?'NIVEL '+S.o[i]:'CERRADA',x+57,258);
- });
-
- /* Camino frontal */
- c.fillStyle='#49585a';
- c.fillRect(0,270,w,30);
- c.fillStyle='#d7d0b5';
- for(let x=-20;x<w;x+=70){
-  c.fillRect((x+t*28)%w,283,30,3);
- }
-
- c.textAlign='start';
+for(let j=0;j<5;j++){
+const x=(j*165+(t*5)%800)-50;
+c.fillStyle='#ffffffaa';
+c.beginPath();
+c.arc(x,45+(j%2)*20,12,0,Math.PI*2);
+c.arc(x+13,43+(j%2)*20,15,0,Math.PI*2);
+c.arc(x+28,47+(j%2)*20,11,0,Math.PI*2);
+c.fill();
 }
 
-/* BUCLE PRINCIPAL */
-/* AJUSTES Y AUDIO */
-const SETTINGS_KEY='textil-tycoon-settings-v1';
+c.fillStyle='#66766b';c.fillRect(0,235,w,65);
+c.fillStyle='#879486';c.fillRect(0,235,w,7);
+
+F.forEach((f,i)=>{
+const x=8+i*119;
+const active=S.o[i]>0;
+const base=235;
+const wall=active?f.color:'#89969a';
+
+c.fillStyle='#26343d33';
+c.fillRect(x+5,base-5,105,9);
+
+c.fillStyle='#65747a';c.fillRect(x+9,137,96,98);
+c.fillStyle=wall;c.fillRect(x+14,143,86,86);
+
+c.fillStyle='#45565e';
+c.beginPath();
+c.moveTo(x+5,145);c.lineTo(x+57,112);
+c.lineTo(x+109,145);c.closePath();c.fill();
+
+c.fillStyle='#aab4b4';c.fillRect(x+17,147,80,5);
+
+for(let k=0;k<3;k++){
+c.fillStyle=active?'#dce9df':'#9ca8a7';
+c.fillRect(x+22+k*25,163,16,20);
+c.strokeStyle='#45565e';c.lineWidth=2;
+c.strokeRect(x+22+k*25,163,16,20);
+c.beginPath();
+c.moveTo(x+30+k*25,163);
+c.lineTo(x+30+k*25,183);c.stroke();
+}
+
+c.fillStyle='#34444a';c.fillRect(x+43,194,27,41);
+c.fillStyle='#bdc9c5';c.fillRect(x+48,199,17,31);
+
+c.fillStyle='#596970';c.fillRect(x+78,83,15,49);
+c.fillStyle='#3e4d54';c.fillRect(x+75,80,21,7);
+c.fillStyle='#b7c4c2';c.fillRect(x+81,90,9,3);
+
+if(active){
+for(let p=0;p<3;p++){
+const rise=(t*17+p*18+i*7)%48;
+c.globalAlpha=.35-rise/150;
+c.fillStyle='#f7f7ee';
+c.beginPath();
+c.arc(x+85+(p%2)*5,75-rise,5+rise/8,0,Math.PI*2);
+c.fill();
+}
+c.globalAlpha=1;
+}
+
+c.fillStyle='#e8dfc9';c.fillRect(x+13,211,24,18);
+c.fillStyle=f.color;c.fillRect(x+17,207,16,23);
+c.fillStyle='#d9e0dc';c.fillRect(x+76,211,22,18);
+c.fillStyle=f.color;c.fillRect(x+80,207,14,23);
+
+c.fillStyle='#35434a';c.fillRect(x+8,231,99,5);
+c.fillStyle='#d5d9d2';
+for(let k=0;k<5;k++){
+const dot=(k*22+(t*25)%22);
+c.beginPath();c.arc(x+dot,233,2,0,Math.PI*2);c.fill();
+}
+
+if(active){
+c.save();
+c.translate(x+57,195);
+c.rotate(t*(S.g[i]?2.5:1));
+c.strokeStyle='#e9d6a4';c.lineWidth=3;
+c.beginPath();c.arc(0,0,9,0,Math.PI*2);
+c.moveTo(-9,0);c.lineTo(9,0);
+c.moveTo(0,-9);c.lineTo(0,9);
+c.stroke();c.restore();
+}
+
+c.fillStyle='#263b50';c.fillRect(x+16,119,80,16);
+c.fillStyle='#f4e7c8';c.font='bold 8px Arial';
+c.textAlign='center';
+c.fillText(['HILANDERÍA','TELAR','CAMISETAS','MEZCLILLA','LANAS','SEDA'][i],x+56,130);
+
+c.fillStyle=active?'#f4d98d':'#e2e5df';
+c.font='bold 10px Arial';
+c.fillText(active?'NIVEL '+S.o[i]:'CERRADA',x+57,258);
+});
+
+c.fillStyle='#49585a';c.fillRect(0,270,w,30);
+c.fillStyle='#d7d0b5';
+for(let x=-20;x<w;x+=70){
+c.fillRect((x+t*28)%w,283,30,3);
+}
+c.textAlign='start';
+}
+
+/* SONIDOS Y MÚSICA */
 
 let prefs={sound:true,music:false,soundVol:55,musicVol:22};
 
 try{
- prefs={...prefs,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')};
+prefs={...prefs,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')};
 }catch(e){}
 
-let audioCtx=null,musicTimer=null,musicStep=0;
-
 function audio(){
- if(!audioCtx){
-  const A=window.AudioContext||window.webkitAudioContext;
-  if(A)audioCtx=new A();
- }
- if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
- return audioCtx;
+if(!audioCtx){
+const A=window.AudioContext||window.webkitAudioContext;
+if(A)audioCtx=new A();
+}
+if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
+return audioCtx;
 }
 
 function tone(freq,duration,volume,type='sine'){
- const a=audio();
- if(!a||!prefs.sound||prefs.soundVol<=0)return;
+const a=audio();
+if(!a||!prefs.sound||prefs.soundVol<=0)return;
 
- const o=a.createOscillator();
- const g=a.createGain();
-
- o.type=type;
- o.frequency.value=freq;
- g.gain.setValueAtTime(0,a.currentTime);
- g.gain.linearRampToValueAtTime(volume*prefs.soundVol/100,a.currentTime+.012);
- g.gain.exponentialRampToValueAtTime(.001,a.currentTime+duration);
-
- o.connect(g);
- g.connect(a.destination);
- o.start();
- o.stop(a.currentTime+duration+.02);
-}
-
-function stopMusic(){
- if(musicTimer){
-  clearInterval(musicTimer);
-  musicTimer=null;
- }
-}
-
-function startMusic(){
- stopMusic();
- if(!prefs.music||prefs.musicVol<=0)return;
-
- const a=audio();
- if(!a)return;
-
- const notes=[
-  261.63,329.63,392,329.63,
-  293.66,349.23,440,349.23,
-  261.63,329.63,392,523.25,
-  293.66,349.23,440,392
- ];
-
- musicStep=0;
-
- musicTimer=setInterval(()=>{
-  if(!prefs.music||!audioCtx)return;
-
-  const n=notes[musicStep++%notes.length];
-  const now=audioCtx.currentTime;
-  const o=audioCtx.createOscillator();
-  const g=audioCtx.createGain();
-
-  o.type='sine';
-  o.frequency.value=n;
-
-  g.gain.setValueAtTime(.0001,now);
-  g.gain.linearRampToValueAtTime(.035*prefs.musicVol/22,now+.08);
-  g.gain.exponentialRampToValueAtTime(.0001,now+1.05);
-
-  o.connect(g);
-  g.connect(audioCtx.destination);
-  o.start(now);
-  o.stop(now+1.1);
- },650);
-}
-
-function savePrefs(){
- try{
-  localStorage.setItem(SETTINGS_KEY,JSON.stringify(prefs));
- }catch(e){}
-}
-
-function openSettings(){
- $('settingsPanel').classList.add('open');
- $('soundEnabled').checked=prefs.sound;
- $('musicEnabled').checked=prefs.music;
- $('soundVolume').value=prefs.soundVol;
- $('musicVolume').value=prefs.musicVol;
-}
-
-function closeSettings(){
- $('settingsPanel').classList.remove('open');
-}
-
-$('settingsBtn').onclick=openSettings;
-$('closeSettings').onclick=closeSettings;
-$('closeSettings2').onclick=closeSettings;
-
-$('settingsPanel').onclick=e=>{
- if(e.target===$('settingsPanel'))closeSettings();
-};
-
-$('soundEnabled').onchange=e=>{
- prefs.sound=e.target.checked;
- savePrefs();
- if(prefs.sound)tone(660,.12,.12);
-};
-
-$('musicEnabled').onchange=e=>{
- prefs.music=e.target.checked;
- savePrefs();
- if(prefs.music)startMusic();
- else stopMusic();
-};
-
-$('soundVolume').oninput=e=>{
- prefs.soundVol=Number(e.target.value);
- savePrefs();
-};
-
-$('musicVolume').oninput=e=>{
- prefs.musicVol=Number(e.target.value);
- savePrefs();
- if(prefs.music)startMusic();
-};
-
-$('saveSettings').onclick=()=>{
- prefs.sound=$('soundEnabled').checked;
- prefs.music=$('musicEnabled').checked;
- prefs.soundVol=Number($('soundVolume').value);
- prefs.musicVol=Number($('musicVolume').value);
-
- savePrefs();
-
- if(prefs.music)startMusic();
- else stopMusic();
-
- toast('¡Ajustes guardados!');
- closeSettings();
-};
-
-$('googleConnect').onclick=()=>{
- toast('Google necesita configurar Firebase y OAuth.');
-};
-
-/* Sonido de botones */
-document.addEventListener('click',e=>{
- if(!prefs.sound||e.target.closest('#settingsPanel'))return;
- if(e.target.closest('button'))tone(520,.07,.08,'triangle');
-},{capture:true});
-
-/* Android necesita una interacción para iniciar el audio */
-document.addEventListener('pointerdown',function firstAudio(){
- if(prefs.music)startMusic();
- document.removeEventListener('pointerdown',firstAudio);
-},{once:true});
-
-function frame(now){
- const dt=Math.min(.1,Math.max(0,(now-last)/1000));
- last=now;
-
- advance(dt);
- drawScene();
-
- if(now%1000<35)render();
-
- requestAnimationFrame(frame);
-}
-
-/* INICIO Y GUARDADO */
-build();
-
-if(S.ts&&Date.now()-S.ts>20000){
- offline((Date.now()-S.ts)/1000);
-}
-
-render();
-save();
-
-setInterval(()=>{
- save();
- render();
-},5000);
-
-document.addEventListener('visibilitychange',()=>{
- if(document.hidden)save();
-});
-
-window.addEventListener('pagehide',save);
-
-requestAnimationFrame(frame);
-
-})();
-</script>
-</body>
-</html>
+const o=a.createOscillator()
