@@ -32,7 +32,15 @@ jobs:
 
       - name: Crear proyecto Android
         run: npx cap add android
-
+            - name: Configurar Firebase Android
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "Falta configurar el secreto de Firebase"
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
       - name: Sincronizar Capacitor
         run: npx cap sync android
 
