@@ -1,70 +1,645 @@
 
-illStyle="#ead9bb";
-   ctx.fillRect(x,151,48,24);
-   ctx.fillStyle="#f3e8d2";
-   ctx.beginPath();
-   ctx.ellipse(x+24,151,24,8,0,0,Math.PI*2);
-   ctx.fill();
-   ctx.fillStyle="#b98da8";
-   ctx.beginPath();
-   ctx.ellipse(x+24,151,7,4,0,0,Math.PI*2);
-   ctx.fill();
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#263b50">
+<title>Textil Tycoon</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#e9edf0;--panel:#fff;--ink:#26343d;--muted:#687780;--blue:#315b76;--gold:#d9a441;--line:#d3dce1}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#263b50;color:white;box-shadow:0 3px 12px #0003}
+#scene{display:block;width:100%;height:auto;aspect-ratio:12/5;background:#a9c5d1}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px}
+h1{font-size:18px;margin:0}
+#money{font-size:27px;font-weight:900;color:#f5cf73}
+#income{font-size:13px;color:#b9e5c9}
+#gemline{font-size:14px;color:#bce3ff;font-weight:700}
+main{max-width:620px;margin:auto;padding:12px 12px 40px}
+.tip{font-size:13px;color:var(--muted);margin:4px 2px 12px}
+h2{font-size:18px;margin:22px 2px 9px}
+#factories,#upgrades{display:grid;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent,#8795bc);border-radius:13px;padding:11px;box-shadow:0 2px 0 var(--line)}
+.factory-head{display:flex;align-items:center;gap:11px}
+.factory-icon{width:76px;height:76px;flex:none}
+.details{flex:1;min-width:0}
+.details strong{display:block;font-size:16px}
+.muted{font-size:13px;color:var(--muted)}
+.progress{height:9px;background:var(--line);border-radius:8px;overflow:hidden;margin:7px 0}
+.progress i{display:block;height:100%;width:0;background:var(--accent)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+button{font:inherit;touch-action:manipulation;cursor:pointer;border:0;border-radius:10px;padding:10px;background:var(--blue);color:white;font-weight:750;min-height:46px}
+button.secondary{background:transparent;color:var(--ink);border:2px solid var(--blue)}
+button:disabled{opacity:.4;cursor:default}
+button.success{background:#218456;color:white}
+#buyModes{display:flex;gap:5px}
+#buyModes button{min-height:34px;padding:5px 10px;font-size:13px}
+.upgrade{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;margin-bottom:8px}
+.upgrade span{display:block}
+.upgrade small{display:block;font-weight:400;opacity:.85}
+#reset{margin-top:20px;width:100%;background:transparent;color:var(--muted);border:1px solid var(--line)}
+#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#263b50;color:white;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+.storegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.storegrid button{min-height:65px}
+#prestige{width:100%;margin-top:9px;background:#8b5bc4}
+footer{font-size:12px;color:var(--muted);text-align:center;margin:18px 0}
+</style>
+</head>
+<body>
+<header>
+<canvas id="scene" width="720" height="300" aria-label="Maquetas industriales textiles animadas"></canvas>
+<div class="headrow">
+<h1>🏭 TEXTIL TYCOON</h1>
+<div id="buyModes">
+<button data-mode="1">×1</button>
+<button data-mode="10">×10</button>
+<button data-mode="max">Máx.</button>
+</div>
+</div>
+<div class="headrow">
+<div><div id="money">$4</div><div id="income">Toca una fábrica para producir</div></div>
+<div id="gemline">💎 <span id="gems">0</span></div>
+</div>
+</header>
+
+<main>
+<p class="tip">Toca una fábrica para producir. Contrata jefes para automatizarla.</p>
+<div id="factories"></div>
+
+<h2>📈 Marca y mercado</h2>
+<div id="upgrades"></div>
+
+<h2>💎 Tienda y prestigio</h2>
+<section class="card" style="--accent:#8b5bc4">
+<div class="muted">Gemas disponibles: <b id="storeGems">0</b> · Prestigios: <b id="prestigeCount">0</b></div>
+<div class="storegrid" style="margin-top:10px">
+<button id="triple">🚀 Ingresos ×3 permanente<br>20 💎</button>
+<button id="removeAds" class="secondary">🚫 Quitar anuncios<br>10 💎</button>
+<button id="gemPack" class="secondary">✨ Obtener 5 gemas<br>Gratis (prueba)</button>
+<button id="gemPack2" class="secondary">✨ Obtener 20 gemas<br>Gratis (prueba)</button>
+</div>
+<button id="prestige">⭐ Prestigio: ganar 5 gemas y +15% permanente</button>
+<p class="muted" id="prestigeInfo">Requisito: $1.000.000 y abrir 3 fábricas.</p>
+</section>
+
+<button id="reset">Reiniciar partida normal</button>
+<footer>El progreso se guarda automáticamente en este dispositivo.</footer>
+</main>
+<div id="toast"></div>
+
+<script>
+(()=>{
+'use strict';
+
+const KEY='textil-tycoon-v1';
+
+const F=[
+{name:'Hilandería',emoji:'🧶',cost:4,revenue:1,time:1,growth:1.07,manager:200,color:'#d9a21b'},
+{name:'Telar de algodón',emoji:'🧵',cost:60,revenue:60,time:3,growth:1.15,manager:3000,color:'#c0473f'},
+{name:'Taller de camisetas',emoji:'👕',cost:720,revenue:540,time:6,growth:1.14,manager:30000,color:'#1f9a8a'},
+{name:'Fábrica de mezclilla',emoji:'👖',cost:8640,revenue:4320,time:12,growth:1.13,manager:300000,color:'#5b74e8'},
+{name:'Tejidos de lana',emoji:'🧣',cost:103680,revenue:51840,time:24,growth:1.12,manager:3000000,color:'#b0488a'},
+{name:'Alta costura de seda',emoji:'👗',cost:1244160,revenue:622080,time:96,growth:1.11,manager:30000000,color:'#8a5cd0'}
+];
+
+const U=[
+{name:'Campaña en redes',icon:'📣',cost:5000,mult:2},
+{name:'Tienda propia',icon:'🏬',cost:500000,mult:3},
+{name:'Marca de moda',icon:'🏷️',cost:50000000,mult:5},
+{name:'Exportación global',icon:'🚢',cost:5000000000,mult:10}
+];
+
+const thresholds=[25,50,100,200,300,400];
+
+const fresh=()=>({
+m:4,o:F.map(()=>0),g:F.map(()=>false),p:F.map(()=>0),
+run:F.map(()=>false),u:U.map(()=>false),gem:0,prestige:0,
+perm3:false,noAds:false,ts:Date.now()
+});
+
+let S=fresh();
+
+try{
+ const old=JSON.parse(localStorage.getItem(KEY));
+ if(old&&Array.isArray(old.o)&&old.o.length===F.length){
+  S={...fresh(),...old};
+  S.gem=Number(S.gem)||0;
+  S.prestige=Number(S.prestige)||0;
+  S.perm3=!!S.perm3;
+  S.noAds=!!S.noAds;
+ }
+}catch(e){}
+
+let mode=1,last=performance.now(),toastTimer=0;
+let cards=[];
+const $=id=>document.getElementById(id);
+
+const fmt=n=>{
+ if(!Number.isFinite(n))return '∞';
+ if(n<1000)return n<10?String(+n.toFixed(2)):Math.floor(n).toString();
+ const suffix=['','K','M','B','Qa','Qi','Sx','Sp','Oc'];
+ const x=Math.min(suffix.length-1,Math.floor(Math.log10(n)/3));
+ return (n/1000**x).toFixed(2)+suffix[x];
+};
+
+const save=()=>{
+ S.ts=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+};
+
+const toast=t=>{
+ const el=$('toast');
+ el.textContent=t;
+ el.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+};
+
+const multiplier=()=>U.reduce((v,u,i)=>S.u[i]?v*u.mult:v,1)*(S.perm3?3:1)*1.15**S.prestige;
+const speed=i=>2**thresholds.filter(n=>S.o[i]>=n).length;
+const duration=i=>F[i].time/speed(i);
+const revenue=i=>F[i].revenue*S.o[i]*multiplier();
+
+const cost=(i,n)=>{
+ const f=F[i],base=f.cost*f.growth**S.o[i];
+ return base*(f.growth**n-1)/(f.growth-1);
+};
+
+const quantity=i=>{
+ if(mode!=='max')return mode;
+ const f=F[i],base=f.cost*f.growth**S.o[i];
+ return Math.max(1,Math.min(1000,Math.floor(
+ Math.log(1+S.m*(f.growth-1)/base)/Math.log(f.growth)+1e-9
+ )));
+};
+
+function advance(dt){
+ for(let i=0;i<F.length;i++){
+  if(!S.o[i]||!(S.g[i]||S.run[i]))continue;
+  S.p[i]+=dt/duration(i);
+  if(S.p[i]>=1){
+   const count=S.g[i]?Math.floor(S.p[i]):1;
+   S.m+=revenue(i)*count;
+   S.p[i]=S.g[i]?S.p[i]-count:0;
+   if(!S.g[i])S.run[i]=false;
   }
  }
-
- // Cinta transportadora animada
- ctx.fillStyle="#303b40";
- ctx.fillRect(105,181,390,8);
- ctx.fillStyle="#aeb6b4";
- for(let x=110;x<490;x+=24){
-  ctx.beginPath();
-  ctx.arc(x+((t/4)%24),185,4,0,Math.PI*2);
-  ctx.fill();
- }
-
- // Módulos industriales según el nivel
- const modules=Math.min(5,Math.floor((f.level-1)/3));
- for(let k=0;k<modules;k++){
-  const mx=112+k*58;
-  ctx.fillStyle="#596b70";
-  ctx.fillRect(mx,35,42,20);
-  ctx.fillStyle="#8da0a0";
-  ctx.fillRect(mx+4,39,34,12);
-  ctx.fillStyle="#d4d9d2";
-  ctx.fillRect(mx+8,43,5,4);
-  ctx.fillRect(mx+19,43,5,4);
-  ctx.fillRect(mx+30,43,5,4);
- }
-
- ctx.fillStyle="#253744";
- ctx.fillRect(505,15,78,24);
- ctx.fillStyle="#f5bd4f";
- ctx.font="bold 12px Arial";
- ctx.textAlign="center";
- ctx.fillText("NIVEL "+f.level,544,31);
- ctx.textAlign="start";
 }
 
-function tick(){
- const gain=incomePerSecond();
- if(gain>0){
-  S.money+=gain;
-  S.life+=gain;
+function offline(dt){
+ const before=S.m;
+ advance(Math.min(dt,28800));
+ if(S.m>before)toast('Mientras no estabas ganaste $'+fmt(S.m-before));
+}
+
+/* ICONOS DE LAS FÁBRICAS */
+function drawFactory(canvas,i){
+ const c=canvas.getContext('2d'),col=F[i].color;
+ c.clearRect(0,0,100,100);
+ c.fillStyle=col+'22';
+ c.beginPath();c.arc(50,50,48,0,Math.PI*2);c.fill();
+
+ c.fillStyle='#35434a';
+ c.fillRect(12,43,76,43);
+ c.fillStyle=col;
+ c.beginPath();
+ c.moveTo(8,45);c.lineTo(50,13);c.lineTo(92,45);
+ c.closePath();c.fill();
+
+ c.fillStyle='#ffe9b0';
+ c.fillRect(21,53,15,14);
+ c.fillRect(64,53,15,14);
+ c.strokeStyle='#26343d';c.lineWidth=2;
+ c.strokeRect(21,53,15,14);
+ c.strokeRect(64,53,15,14);
+
+ c.fillStyle='#202c34';c.fillRect(43,59,14,27);
+ c.fillStyle='#e5e9f5';c.fillRect(48,62,4,20);
+
+ c.fillStyle='#596b70';c.fillRect(72,20,10,25);
+ c.fillStyle='#dce4e0';c.fillRect(70,17,14,5);
+
+ c.strokeStyle='#fff2d0';c.lineWidth=2;
+
+ if(i===0){
+  c.beginPath();c.arc(50,49,10,0,Math.PI*2);c.stroke();
+  c.beginPath();c.arc(50,49,5,0,Math.PI*2);c.stroke();
  }
+ if(i===1){
+  for(let x=40;x<=60;x+=5){
+   c.beginPath();c.moveTo(x,38);c.lineTo(x,58);c.stroke();
+  }
+  c.beginPath();c.moveTo(36,48);c.lineTo(64,48);c.stroke();
+ }
+ if(i===2){
+  c.beginPath();c.moveTo(44,39);c.lineTo(39,45);
+  c.lineTo(44,55);c.lineTo(48,51);c.lineTo(48,61);
+  c.lineTo(56,61);c.lineTo(56,51);c.lineTo(60,55);
+  c.lineTo(65,45);c.lineTo(60,39);c.closePath();c.stroke();
+ }
+ if(i===3){
+  c.strokeRect(42,39,16,22);
+  c.beginPath();c.moveTo(44,46);c.lineTo(56,46);
+  c.moveTo(44,52);c.lineTo(56,52);c.stroke();
+ }
+ if(i===4){
+  c.beginPath();c.arc(50,49,12,0,Math.PI*2);
+  c.arc(50,49,6,0,Math.PI*2);c.stroke();
+ }
+ if(i===5){
+  c.beginPath();c.moveTo(50,35);c.lineTo(41,46);
+  c.lineTo(36,61);c.lineTo(64,61);c.lineTo(59,46);
+  c.closePath();c.stroke();
+ }
+}
+
+/* CONSTRUCCIÓN DE LA INTERFAZ */
+function build(){
+ F.forEach((f,i)=>{
+  const el=document.createElement('section');
+  el.className='card';
+  el.style.setProperty('--accent',f.color);
+
+  el.innerHTML=`
+  <div class="factory-head">
+   <canvas class="factory-icon" width="100" height="100"></canvas>
+   <div class="details">
+    <strong>${f.emoji} ${f.name}</strong>
+    <span class="muted own"></span>
+    <div class="progress"><i></i></div>
+    <span class="muted rev"></span>
+    <span class="muted speed"></span>
+   </div>
+  </div>
+  <div class="actions">
+   <button class="buy"></button>
+   <button class="manager secondary"></button>
+  </div>`;
+
+  $('factories').append(el);
+  drawFactory(el.querySelector('canvas'),i);
+
+  const q=s=>el.querySelector(s);
+  const card={
+   el,own:q('.own'),bar:q('.progress i'),
+   rev:q('.rev'),speed:q('.speed'),
+   buy:q('.buy'),manager:q('.manager')
+  };
+
+  card.buy.onclick=()=>{
+   const n=quantity(i),price=cost(i,n);
+   if(S.m>=price){
+    S.m-=price;S.o[i]+=n;save();render();
+   }
+  };
+
+  card.manager.onclick=()=>{
+   if(S.o[i]&&!S.g[i]&&S.m>=f.manager){
+    S.m-=f.manager;S.g[i]=true;save();render();
+   }
+  };
+
+  el.querySelector('.factory-head').onclick=()=>{
+   if(S.o[i]&&!S.run[i]&&!S.g[i]){
+    S.run[i]=true;
+    toast(f.name+' en producción');
+    save();
+   }
+  };
+
+  cards.push(card);
+ });
+
+ U.forEach((u,i)=>{
+  const b=document.createElement('button');
+  b.className='upgrade';
+  b.innerHTML=`
+   <span>${u.icon} ${u.name}
+   <small>Ingresos totales ×${u.mult}</small></span>
+   <b></b>`;
+
+  b.onclick=()=>{
+   if(!S.u[i]&&S.m>=u.cost){
+    S.m-=u.cost;S.u[i]=true;save();render();
+   }
+  };
+
+  $('upgrades').append(b);
+  u.button=b;
+ });
+}
+
+/* ACTUALIZACIÓN DE PANTALLA */
+function render(){
+ $('money').textContent='$'+fmt(S.m);
+ $('gems').textContent=String(S.gem);
+ $('storeGems').textContent=String(S.gem);
+ $('prestigeCount').textContent=String(S.prestige);
+
+ let income=0;
+
+ F.forEach((f,i)=>{
+  const c=cards[i],n=quantity(i);
+  const price=cost(i,n);
+  const next=thresholds.find(x=>x>S.o[i]);
+
+  c.el.hidden=i>0&&S.o[i-1]===0;
+  c.own.textContent=S.o[i]?'Propietarias: '+S.o[i]:'Todavía no está abierta';
+  c.rev.textContent='Produce $'+fmt(S.o[i]?revenue(i):f.revenue)+' cada '+duration(i).toFixed(1)+' s';
+  c.speed.textContent=next?'Próxima mejora de velocidad: '+next+' unidades':'Velocidad máxima';
+  c.bar.style.width=(S.g[i]?100:Math.max(0,Math.min(100,S.p[i]*100)))+'%';
+
+  c.buy.textContent=(S.o[i]?'Comprar':'Abrir')+' ×'+n+' · $'+fmt(price);
+  c.buy.disabled=S.m<price;
+
+  c.manager.textContent=S.g[i]?'✓ Automatizada':'Contratar jefe · $'+fmt(f.manager);
+  c.manager.disabled=S.g[i]||!S.o[i]||S.m<f.manager;
+  c.manager.classList.toggle('success',S.g[i]);
+
+  if(S.g[i])income+=revenue(i)/duration(i);
+ });
+
+ $('income').textContent=income?
+ 'Ingresos automáticos: +$'+fmt(income)+'/s':
+ 'Toca una fábrica para producir';
+
+ U.forEach((u,i)=>{
+  u.button.querySelector('b').textContent=S.u[i]?'✓ Comprada':'$'+fmt(u.cost);
+  u.button.disabled=S.u[i]||S.m<u.cost;
+  u.button.classList.toggle('success',S.u[i]);
+ });
+
+ $('triple').disabled=S.perm3||S.gem<20;
+ $('triple').classList.toggle('success',S.perm3);
+ $('removeAds').disabled=S.noAds||S.gem<10;
+ $('removeAds').classList.toggle('success',S.noAds);
+
+ const ready=S.m>=1000000&&S.o.filter(x=>x>0).length>=3;
+ $('prestige').disabled=!ready;
+ $('prestigeInfo').textContent=ready?
+ '¡Ya puedes hacer prestigio! Reinicia dinero, fábricas y mejoras normales.':
+ 'Requisito: $1.000.000 y abrir 3 fábricas.';
+
+ document.querySelectorAll('[data-mode]').forEach(b=>
+  b.classList.toggle('success',String(mode)===b.dataset.mode)
+ );
+}
+
+/* TIENDA Y VENTAJAS PERMANENTES */
+function buyPermanent(type){
+ if(type==='triple'&&!S.perm3&&S.gem>=20){
+  S.gem-=20;S.perm3=true;
+  toast('¡Ingresos ×3 para siempre!');
+ }else if(type==='removeAds'&&!S.noAds&&S.gem>=10){
+  S.gem-=10;S.noAds=true;
+  toast('Opción de anuncios desactivada.');
+ }
+ save();render();
+}
+
+$('triple').onclick=()=>buyPermanent('triple');
+$('removeAds').onclick=()=>buyPermanent('removeAds');
+
+$('gemPack').onclick=()=>{
+ S.gem+=5;save();render();toast('+5 gemas de prueba');
+};
+$('gemPack2').onclick=()=>{
+ S.gem+=20;save();render();toast('+20 gemas de prueba');
+};
+
+$('prestige').onclick=()=>{
+ if(S.m<1000000||S.o.filter(x=>x>0).length<3)return;
+ if(!confirm('¿Confirmas el prestigio? Perderás dinero, fábricas y mejoras normales. Conservarás gemas y mejoras permanentes.'))return;
+
+ const keep={
+  gem:S.gem+5,
+  prestige:S.prestige+1,
+  perm3:S.perm3,
+  noAds:S.noAds
+ };
+
+ S=fresh();
+ Object.assign(S,keep);
+ save();render();
+ toast('¡Prestigio conseguido! +5 gemas');
+};
+
+$('reset').onclick=()=>{
+ if(!confirm('¿Reiniciar la partida normal? Esto borrará también las gemas y el prestigio.'))return;
+ S=fresh();save();render();toast('Partida reiniciada');
+};
+
+document.querySelectorAll('[data-mode]').forEach(b=>{
+ b.onclick=()=>{
+  mode=b.dataset.mode==='max'?'max':Number(b.dataset.mode);
+  render();
+ };
+});
+
+/* MAQUETAS INDUSTRIALES ANIMADAS */
+function drawScene(){
+ const canvas=$('scene');
+ const c=canvas.getContext('2d');
+ const w=720,h=300,t=performance.now()/1000;
+
+ const sky=c.createLinearGradient(0,0,0,h);
+ sky.addColorStop(0,'#a9c5d1');
+ sky.addColorStop(.65,'#d6e0d8');
+ sky.addColorStop(1,'#a5b6a0');
+ c.fillStyle=sky;c.fillRect(0,0,w,h);
+
+ /* Sol y nubes */
+ c.fillStyle='#f4d98d';
+ c.beginPath();c.arc(655,45,22,0,Math.PI*2);c.fill();
+
+ for(let j=0;j<5;j++){
+  const x=(j*165+(t*5)%800)-50;
+  c.fillStyle='#ffffffaa';
+  c.beginPath();
+  c.arc(x,45+(j%2)*20,12,0,Math.PI*2);
+  c.arc(x+13,43+(j%2)*20,15,0,Math.PI*2);
+  c.arc(x+28,47+(j%2)*20,11,0,Math.PI*2);
+  c.fill();
+ }
+
+ /* Suelo */
+ c.fillStyle='#66766b';
+ c.fillRect(0,235,w,65);
+ c.fillStyle='#879486';
+ c.fillRect(0,235,w,7);
+
+ /* Seis pequeñas fábricas */
+ F.forEach((f,i)=>{
+  const x=8+i*119;
+  const active=S.o[i]>0;
+  const base=235;
+  const wall=active?f.color:'#89969a';
+
+  /* Sombra */
+  c.fillStyle='#26343d33';
+  c.fillRect(x+5,base-5,105,9);
+
+  /* Edificio principal */
+  c.fillStyle='#65747a';
+  c.fillRect(x+9,137,96,98);
+
+  c.fillStyle=wall;
+  c.fillRect(x+14,143,86,86);
+
+  /* Techo industrial */
+  c.fillStyle='#45565e';
+  c.beginPath();
+  c.moveTo(x+5,145);
+  c.lineTo(x+57,112);
+  c.lineTo(x+109,145);
+  c.closePath();
+  c.fill();
+
+  c.fillStyle='#aab4b4';
+  c.fillRect(x+17,147,80,5);
+
+  /* Ventanas */
+  for(let k=0;k<3;k++){
+   c.fillStyle=active?'#dce9df':'#9ca8a7';
+   c.fillRect(x+22+k*25,163,16,20);
+   c.strokeStyle='#45565e';
+   c.lineWidth=2;
+   c.strokeRect(x+22+k*25,163,16,20);
+   c.beginPath();
+   c.moveTo(x+30+k*25,163);
+   c.lineTo(x+30+k*25,183);
+   c.stroke();
+  }
+
+  /* Puerta */
+  c.fillStyle='#34444a';
+  c.fillRect(x+43,194,27,41);
+  c.fillStyle='#bdc9c5';
+  c.fillRect(x+48,199,17,31);
+
+  /* Chimenea */
+  c.fillStyle='#596970';
+  c.fillRect(x+78,83,15,49);
+  c.fillStyle='#3e4d54';
+  c.fillRect(x+75,80,21,7);
+  c.fillStyle='#b7c4c2';
+  c.fillRect(x+81,90,9,3);
+
+  /* Humo animado */
+  if(active){
+   for(let p=0;p<3;p++){
+    const rise=(t*17+p*18+i*7)%48;
+    c.globalAlpha=.35-rise/150;
+    c.fillStyle='#f7f7ee';
+    c.beginPath();
+    c.arc(x+85+(p%2)*5,75-rise,5+rise/8,0,Math.PI*2);
+    c.fill();
+   }
+   c.globalAlpha=1;
+  }
+
+  /* Carretes y materiales */
+  c.fillStyle='#e8dfc9';
+  c.fillRect(x+13,211,24,18);
+  c.fillStyle=f.color;
+  c.fillRect(x+17,207,16,23);
+
+  c.fillStyle='#d9e0dc';
+  c.fillRect(x+76,211,22,18);
+  c.fillStyle=f.color;
+  c.fillRect(x+80,207,14,23);
+
+  /* Cinta transportadora */
+  c.fillStyle='#35434a';
+  c.fillRect(x+8,231,99,5);
+  c.fillStyle='#d5d9d2';
+  for(let k=0;k<5;k++){
+   const dot=(k*22+(t*25)%22);
+   c.beginPath();
+   c.arc(x+dot,233,2,0,Math.PI*2);
+   c.fill();
+  }
+
+  /* Rueda de maquinaria animada */
+  if(active){
+   c.save();
+   c.translate(x+57,195);
+   c.rotate(t*(S.g[i]?2.5:1));
+   c.strokeStyle='#e9d6a4';
+   c.lineWidth=3;
+   c.beginPath();
+   c.arc(0,0,9,0,Math.PI*2);
+   c.moveTo(-9,0);c.lineTo(9,0);
+   c.moveTo(0,-9);c.lineTo(0,9);
+   c.stroke();
+   c.restore();
+  }
+
+  /* Letrero */
+  c.fillStyle='#263b50';
+  c.fillRect(x+16,119,80,16);
+  c.fillStyle='#f4e7c8';
+  c.font='bold 8px Arial';
+  c.textAlign='center';
+  c.fillText(['HILANDERÍA','TELAR','CAMISETAS','MEZCLILLA','LANAS','SEDA'][i],x+56,130);
+
+  /* Estado de la fábrica */
+  c.fillStyle=active?'#f4d98d':'#e2e5df';
+  c.font='bold 10px Arial';
+  c.fillText(active?'NIVEL '+S.o[i]:'CERRADA',x+57,258);
+ });
+
+ /* Camino frontal */
+ c.fillStyle='#49585a';
+ c.fillRect(0,270,w,30);
+ c.fillStyle='#d7d0b5';
+ for(let x=-20;x<w;x+=70){
+  c.fillRect((x+t*28)%w,283,30,3);
+ }
+
+ c.textAlign='start';
+}
+
+/* BUCLE PRINCIPAL */
+function frame(now){
+ const dt=Math.min(.1,Math.max(0,(now-last)/1000));
+ last=now;
+
+ advance(dt);
+ drawScene();
+
+ if(now%1000<35)render();
+
+ requestAnimationFrame(frame);
+}
+
+/* INICIO Y GUARDADO */
+build();
+
+if(S.ts&&Date.now()-S.ts>20000){
+ offline((Date.now()-S.ts)/1000);
+}
+
+render();
+save();
+
+setInterval(()=>{
+ save();
  render();
- if(Date.now()-(S.last||0)>5000)saveGame();
-}
+},5000);
 
-function animate(){
- animationFrame++;
- for(let i=0;i<definitions.length;i++)drawFactory(i);
-}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)save();
+});
 
-function startGame(){
- loadGame();
- setMode(1);
- render();
- setInterval(tick,1000);
- setInterval(animate,90);
- wincowdow.addEventListener("beforeunload",saveGame);
-Z
+window.addEventListener('pagehide',save);
+
+requestAnimationFrame(frame);
+
+})();
+</script>
+</body>
+</html>
