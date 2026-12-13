@@ -40,7 +40,7 @@ foreground.alpha_composite(
 
 drawable = res / "drawable"
 drawable.mkdir(parents=True, exist_ok=True)
-foreground.save(drawable / "ic_launcher_foreground.png")
+foreground.save(drawable / "textil_tycoon_launcher_foreground.png")
 
 adaptive = res / "mipmap-anydpi-v26"
 adaptive.mkdir(parents=True, exist_ok=True)
